@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Distribuidora Nacional de Cine · Intercambio de cartelera</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2314b8a6'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%230b1d33'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="none" stroke="#14b8a6" stroke-width="2" />
+        <circle cx="20" cy="9" r="3.2" fill="#14b8a6" /><circle cx="9" cy="26" r="3.2" fill="#14b8a6" /><circle cx="31" cy="26" r="3.2" fill="#14b8a6" />
+        <path d="M20 9 9 26h22z" fill="none" stroke="#5eead4" stroke-width="1.6" />
+      </svg>
+      <div>
+        <strong>Distribuidora Nacional de Cine</strong>
+        <span>Simulador de sistema externo · intercambio SOAP</span>
+      </div>
+    </div>
+    <div class="conexion" id="conexion" title="Estado del servicio SOAP del Cine">
+      <span class="punto"></span><span id="conexion-texto">Comprobando…</span>
+    </div>
+  </header>
+
+  <nav class="pestanas" role="tablist">
+    <button role="tab" class="activa" data-panel="consultar">Consultar película</button>
+    <button role="tab" data-panel="registrar">Registrar película</button>
+    <button role="tab" data-panel="carga">Carga masiva CSV</button>
+    <button role="tab" data-panel="mensajes">Mensajes SOAP <span class="contador" id="contador-mensajes">0</span></button>
+  </nav>
+
+  <main>
+    <!-- ================= consultarPelicula ================= -->
+    <section class="panel activo" id="consultar">
+      <div class="explica">
+        <h2>consultarPelicula</h2>
+        <p>Pregunta al Cine por un código y recibe los datos reales de la película, incluida su disponibilidad.</p>
+      </div>
+      <form id="form-consultar" class="tarjeta fila-form" novalidate>
+        <label for="codigo-consulta">código EAN-13</label>
+        <input id="codigo-consulta" name="codigo" placeholder="9780307474728" autocomplete="off">
+        <button class="btn" type="submit">Consultar</button>
+      </form>
+      <div id="resultado-consulta"></div>
+    </section>
+
+    <!-- ================= registrarPelicula ================= -->
+    <section class="panel" id="registrar">
+      <div class="explica">
+        <h2>registrarPelicula</h2>
+        <p>Envía una película nueva al Cine. Si los datos no cumplen las reglas, el Cine responde con un <b>SOAP Fault</b> que indica cada campo con problema. El simulador no valida nada a propósito: así se ve la validación del servidor.</p>
+      </div>
+      <form id="form-registrar" class="tarjeta rejilla" novalidate>
+        <div class="campo"><label for="r-codigo">código EAN-13</label><input id="r-codigo" name="codigo" autocomplete="off"><small data-error="codigo"></small></div>
+        <div class="campo"><label for="r-titulo">Título</label><input id="r-titulo" name="titulo"><small data-error="titulo"></small></div>
+        <div class="campo"><label for="r-director">Director</label><input id="r-director" name="director"><small data-error="director"></small></div>
+        <div class="campo"><label for="r-nac">Nacionalidad del director</label><input id="r-nac" name="nacionalidadDirector"><small data-error="nacionalidadDirector"></small></div>
+        <div class="campo"><label for="r-anio">Año de estreno</label><input id="r-anio" name="anioEstreno"><small data-error="anioEstreno"></small></div>
+        <div class="campo">
+          <label for="r-genero">Género</label>
+          <input id="r-genero" name="genero" list="generos" placeholder="DRAMA">
+          <datalist id="generos">
+            <option value="DRAMA"><option value="COMEDIA"><option value="ROMANCE"><option value="DOCUMENTAL">
+            <option value="ACCION"><option value="CIENCIA_FICCION"><option value="ANIMACION"><option value="TERROR">
+          </datalist>
+          <small data-error="genero"></small>
+        </div>
+        <div class="campo"><label for="r-precio">Precio de la entrada</label><input id="r-precio" name="precioEntrada" placeholder="15.50"><small data-error="precioEntrada"></small></div>
+        <div class="campo"><label for="r-ej">Boletos</label><input id="r-ej" name="boletos" placeholder="2"><small data-error="boletos"></small></div>
+        <div class="acciones ancho">
+          <button class="btn btn-sec" type="button" id="btn-ejemplo">Llenar con un ejemplo</button>
+          <button class="btn btn-sec" type="button" id="btn-invalido">Llenar con datos inválidos</button>
+          <button class="btn" type="submit">Registrar en el Cine</button>
+        </div>
+      </form>
+      <div id="resultado-registro"></div>
+    </section>
+
+    <!-- ================= cargarPeliculas ================= -->
+    <section class="panel" id="carga">
+      <div class="explica">
+        <h2>cargarPeliculas · carga masiva</h2>
+        <p>Sube un CSV con columnas <code>codigo, titulo, director, nacionalidad_director, anio_estreno, genero, precio_entrada, boletos</code>. Se envía en lotes; cada fila se valida en el servidor con las mismas reglas que el formulario del Cine. <a href="ejemplo-peliculas.csv" download>Descargar CSV de ejemplo</a>.</p>
+      </div>
+      <div class="tarjeta carga-controles">
+        <label class="soltar" id="soltar">
+          <input type="file" id="archivo" accept=".csv,text/csv" hidden>
+          <strong id="archivo-nombre">Elige o arrastra un archivo .csv</strong>
+          <span id="archivo-info">Separador coma, punto y coma o tabulación. UTF-8 o Excel.</span>
+        </label>
+        <div class="campo chico">
+          <label for="lote">Filas por lote</label>
+          <input id="lote" type="number" min="1" max="500" value="100">
+        </div>
+        <button class="btn" id="btn-cargar" disabled>Enviar al Cine</button>
+      </div>
+
+      <div id="progreso" class="oculto">
+        <div class="barra-progreso"><div id="progreso-relleno"></div></div>
+        <span id="progreso-texto"></span>
+      </div>
+
+      <div id="estadisticas" class="estadisticas oculto">
+        <div class="cifra"><span id="e-total">0</span><small>filas leídas</small></div>
+        <div class="cifra ok"><span id="e-ok">0</span><small>registradas</small></div>
+        <div class="cifra mal"><span id="e-error">0</span><small>con error</small></div>
+        <div class="cifra"><span id="e-tiempo">0</span><small>tiempo total</small></div>
+        <div class="cifra"><span id="e-servidor">0</span><small>tiempo en servidor</small></div>
+        <div class="cifra"><span id="e-ritmo">0</span><small>filas por segundo</small></div>
+      </div>
+
+      <div id="lotes" class="tarjeta oculto">
+        <h3>Lotes enviados</h3>
+        <table><thead><tr><th>#</th><th>Filas</th><th>Correctas</th><th>Errores</th><th>Ida y vuelta</th><th>Servidor</th></tr></thead><tbody id="lotes-cuerpo"></tbody></table>
+      </div>
+
+      <div id="errores" class="tarjeta oculto">
+        <div class="titulo-errores">
+          <h3>Filas rechazadas</h3>
+          <button class="btn btn-sec" id="btn-descargar-errores">Descargar errores (.csv)</button>
+        </div>
+        <table><thead><tr><th>Línea</th><th>código</th><th>Título</th><th>Motivo</th></tr></thead><tbody id="errores-cuerpo"></tbody></table>
+      </div>
+    </section>
+
+    <!-- ================= registro de mensajes ================= -->
+    <section class="panel" id="mensajes">
+      <div class="explica">
+        <h2>Mensajes SOAP</h2>
+        <p>Cada sobre enviado y recibido, tal como viajó. Útil para copiarlo a Insomnia o SoapUI. WSDL: <a href="/ws/cine?wsdl" target="_blank">/ws/cine?wsdl</a></p>
+      </div>
+      <div id="lista-mensajes"></div>
+    </section>
+  </main>
+
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "simulador-distribuidora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema externo simulado: Distribuidora Nacional de Cine. Consume el servicio SOAP del Cine.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

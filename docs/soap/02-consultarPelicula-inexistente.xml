@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rn="http://cine.uio.edu/distribuidora">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <rn:consultarPeliculaRequest>
+      <rn:codigo>9780000000002</rn:codigo>
+    </rn:consultarPeliculaRequest>
+  </soapenv:Body>
+</soapenv:Envelope>

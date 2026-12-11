@@ -1,0 +1,16 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rn="http://cine.uio.edu/distribuidora">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <rn:registrarPeliculaRequest>
+      <rn:pelicula>
+        <rn:codigo>9780000000001</rn:codigo>
+        <rn:titulo>X</rn:titulo>
+        <rn:director>R2-D2</rn:director>
+        <rn:anioEstreno>dos mil</rn:anioEstreno>
+        <rn:genero>MUSICAL</rn:genero>
+        <rn:precioEntrada>-4</rn:precioEntrada>
+        <rn:boletos>5000</rn:boletos>
+      </rn:pelicula>
+    </rn:registrarPeliculaRequest>
+  </soapenv:Body>
+</soapenv:Envelope>

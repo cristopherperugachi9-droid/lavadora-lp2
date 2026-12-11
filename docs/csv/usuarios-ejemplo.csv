@@ -1,0 +1,11 @@
+﻿cedula,nombre,username,password,rol
+1711223345,Valeria Andrade,vandrade,Cine2026,TAQUILLERO
+0922334453,Tomás Rivas,trivas,Cine2026,
+0607080918,Gabriela Pazmiño,gpazmino,Cine2026,TAQUILLERO
+1203040504,Héctor Loor,hloor,Admin2026x,ADMIN
+0809010200,Daniela Quiroz,dquiroz,Cine2026,TAQUILLERO
+1710034066,Cédula Inválida,cinvalida,Cine2026,TAQUILLERO
+1704567898,Carla Repetida,carla2,Cine2026,TAQUILLERO
+1706543210,Clave Débil,cdebil,corta,TAQUILLERO
+1304567892,Rol Raro,rolraro,Cine2026,JEFE
+0102030400,Usuario Repetido,cmora,Cine2026,TAQUILLERO

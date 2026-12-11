@@ -1,0 +1,51 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rn="http://cine.uio.edu/distribuidora">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <rn:cargarPeliculasRequest>
+      <rn:pelicula>
+        <rn:fila>2</rn:fila>
+        <rn:codigo>9780141439518</rn:codigo>
+        <rn:titulo>Roma</rn:titulo>
+        <rn:director>Alfonso Cuarón</rn:director>
+        <rn:nacionalidadDirector>Mexicana</rn:nacionalidadDirector>
+        <rn:anioEstreno>2018</rn:anioEstreno>
+        <rn:genero>DRAMA</rn:genero>
+        <rn:precioEntrada>5.50</rn:precioEntrada>
+        <rn:boletos>3</rn:boletos>
+      </rn:pelicula>
+      <rn:pelicula>
+        <rn:fila>3</rn:fila>
+        <rn:codigo>9780451524935</rn:codigo>
+        <rn:titulo>Parásitos</rn:titulo>
+        <rn:director>Bong Joon-ho</rn:director>
+        <rn:nacionalidadDirector>Surcoreana</rn:nacionalidadDirector>
+        <rn:anioEstreno>2019</rn:anioEstreno>
+        <rn:genero>DRAMA</rn:genero>
+        <rn:precioEntrada>6.00</rn:precioEntrada>
+        <rn:boletos>4</rn:boletos>
+      </rn:pelicula>
+      <rn:pelicula>
+        <rn:fila>4</rn:fila>
+        <rn:codigo>9780307474728</rn:codigo>
+        <rn:titulo>Repetido</rn:titulo>
+        <rn:director>Guillermo del Toro</rn:director>
+        <rn:nacionalidadDirector>Mexicana</rn:nacionalidadDirector>
+        <rn:anioEstreno>2006</rn:anioEstreno>
+        <rn:genero>DRAMA</rn:genero>
+        <rn:precioEntrada>5.50</rn:precioEntrada>
+        <rn:boletos>1</rn:boletos>
+      </rn:pelicula>
+      <rn:pelicula>
+        <rn:fila>5</rn:fila>
+        <rn:codigo>9780439708180</rn:codigo>
+        <rn:titulo>Coco</rn:titulo>
+        <rn:director>Lee Unkrich</rn:director>
+        <rn:nacionalidadDirector>Estadounidense</rn:nacionalidadDirector>
+        <rn:anioEstreno>2017</rn:anioEstreno>
+        <rn:genero>MUSICAL</rn:genero>
+        <rn:precioEntrada>5.00</rn:precioEntrada>
+        <rn:boletos>5</rn:boletos>
+      </rn:pelicula>
+    </rn:cargarPeliculasRequest>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,17 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rn="http://cine.uio.edu/distribuidora">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <rn:registrarPeliculaRequest>
+      <rn:pelicula>
+        <rn:codigo>9789942000019</rn:codigo>
+        <rn:titulo>Pescador</rn:titulo>
+        <rn:director>Sebastián Cordero</rn:director>
+        <rn:nacionalidadDirector>Ecuatoriana</rn:nacionalidadDirector>
+        <rn:anioEstreno>2011</rn:anioEstreno>
+        <rn:genero>DRAMA</rn:genero>
+        <rn:precioEntrada>4.50</rn:precioEntrada>
+        <rn:boletos>3</rn:boletos>
+      </rn:pelicula>
+    </rn:registrarPeliculaRequest>
+  </soapenv:Body>
+</soapenv:Envelope>

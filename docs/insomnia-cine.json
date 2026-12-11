@@ -1,0 +1,1023 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-11T14:40:28.620Z",
+  "__export_source": "cine-lp2",
+  "resources": [
+    {
+      "_id": "wrk_cine",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Cine LP2",
+      "description": "REST /api/v1 con JWT y SOAP /ws/cine",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_cine",
+      "name": "Base Environment",
+      "data": {}
+    },
+    {
+      "_id": "env_local",
+      "_type": "environment",
+      "parentId": "env_base",
+      "name": "Local",
+      "color": "#1e3a2f",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "usuario": "admin",
+        "clave": "la-de-ADMIN_CLAVE",
+        "fecha_funcion": "2027-01-05"
+      }
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "parentId": "wrk_cine",
+      "name": "1. Autenticación",
+      "metaSortKey": 0
+    },
+    {
+      "_id": "fld_peliculas",
+      "_type": "request_group",
+      "parentId": "wrk_cine",
+      "name": "2. Peliculas (CRUD)",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_aux",
+      "_type": "request_group",
+      "parentId": "wrk_cine",
+      "name": "3. Directores y clientes",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "fld_reservas",
+      "_type": "request_group",
+      "parentId": "wrk_cine",
+      "name": "4. Reservas (transacción)",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "fld_usuarios",
+      "_type": "request_group",
+      "parentId": "wrk_cine",
+      "name": "5. Usuarios (solo ADMIN)",
+      "metaSortKey": 4
+    },
+    {
+      "_id": "fld_carga",
+      "_type": "request_group",
+      "parentId": "wrk_cine",
+      "name": "6. Carga masiva CSV (REST)",
+      "metaSortKey": 5
+    },
+    {
+      "_id": "fld_soap",
+      "_type": "request_group",
+      "parentId": "wrk_cine",
+      "name": "7. SOAP Distribuidora",
+      "metaSortKey": 6
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login (obtiene el JWT)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/auth/login",
+      "description": "Pon tu ADMIN_CLAVE en el entorno Local. Las demás peticiones toman el token de esta respuesta.",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"{{ _.usuario }}\",\n  \"password\": \"{{ _.clave }}\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 0
+    },
+    {
+      "_id": "req_login_mal",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login incorrecto → 401",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/auth/login",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"admin\",\n  \"password\": \"equivocada\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_yo",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Quién soy",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/auth/yo",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_sin_token",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Sin token → 401",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/peliculas",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_peliculas",
+      "_type": "request",
+      "parentId": "fld_peliculas",
+      "name": "Listar (paginado, filtro)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/peliculas?pagina=0&tamano=5&q=&genero=",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_pelicula",
+      "_type": "request",
+      "parentId": "fld_peliculas",
+      "name": "Obtener por id",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/peliculas/1",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 5
+    },
+    {
+      "_id": "req_pelicula_404",
+      "_type": "request",
+      "parentId": "fld_peliculas",
+      "name": "Obtener inexistente → 404",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/peliculas/9999",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 6
+    },
+    {
+      "_id": "req_pelicula_crear",
+      "_type": "request",
+      "parentId": "fld_peliculas",
+      "name": "Crear → 201 + Location",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/peliculas",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"978-0-13-468599-1\",\n  \"titulo\": \"Ecuador Express\",\n  \"directorId\": 1,\n  \"anioEstreno\": 2018,\n  \"genero\": \"TERROR\",\n  \"precioEntrada\": 6.5,\n  \"boletosTotal\": 2\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 7
+    },
+    {
+      "_id": "req_pelicula_400",
+      "_type": "request",
+      "parentId": "fld_peliculas",
+      "name": "Crear inválido → 400 con errores por campo",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/peliculas",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"9780307474720\",\n  \"titulo\": \"X\",\n  \"directorId\": null,\n  \"anioEstreno\": 3000,\n  \"genero\": \"COMIC\",\n  \"precioEntrada\": -1,\n  \"boletosTotal\": 5000\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 8
+    },
+    {
+      "_id": "req_pelicula_409",
+      "_type": "request",
+      "parentId": "fld_peliculas",
+      "name": "Crear código repetido → 409",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/peliculas",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"9780307474728\",\n  \"titulo\": \"Repetido\",\n  \"directorId\": 1,\n  \"anioEstreno\": 1967,\n  \"genero\": \"DRAMA\",\n  \"precioEntrada\": 10,\n  \"boletosTotal\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 9
+    },
+    {
+      "_id": "req_pelicula_put",
+      "_type": "request",
+      "parentId": "fld_peliculas",
+      "name": "Actualizar → 200",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/v1/peliculas/7",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"9780062316097\",\n  \"titulo\": \"El viaje de Chihiro\",\n  \"directorId\": 7,\n  \"anioEstreno\": 2001,\n  \"genero\": \"ANIMACION\",\n  \"precioEntrada\": 5.5,\n  \"boletosTotal\": 7\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 10
+    },
+    {
+      "_id": "req_pelicula_del_409",
+      "_type": "request",
+      "parentId": "fld_peliculas",
+      "name": "Eliminar con reservas → 409",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/v1/peliculas/1",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 11
+    },
+    {
+      "_id": "req_pelicula_del",
+      "_type": "request",
+      "parentId": "fld_peliculas",
+      "name": "Eliminar → 204 (usa el id que devolvió Crear)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/v1/peliculas/9",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 12
+    },
+    {
+      "_id": "req_directores",
+      "_type": "request",
+      "parentId": "fld_aux",
+      "name": "Directores (tabla relacionada)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/directores",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 13
+    },
+    {
+      "_id": "req_director_409",
+      "_type": "request",
+      "parentId": "fld_aux",
+      "name": "Director duplicado → 409",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/directores",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nombre\": \"gabriel garcía márquez\",\n  \"nacionalidad\": \"Mexicana\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 14
+    },
+    {
+      "_id": "req_clientes",
+      "_type": "request",
+      "parentId": "fld_aux",
+      "name": "Clientes",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/clientes?q=",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 15
+    },
+    {
+      "_id": "req_cliente_400",
+      "_type": "request",
+      "parentId": "fld_aux",
+      "name": "Cliente con cédula inválida → 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/clientes",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cedula\": \"1710034066\",\n  \"nombre\": \"Ana\",\n  \"apellido\": \"Paz\",\n  \"correo\": \"ana.paz@correo.ec\",\n  \"telefono\": \"0991234567\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 16
+    },
+    {
+      "_id": "req_reservas",
+      "_type": "request",
+      "parentId": "fld_reservas",
+      "name": "Reservas activos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/reservas?estado=ACTIVA",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 17
+    },
+    {
+      "_id": "req_reserva_ok",
+      "_type": "request",
+      "parentId": "fld_reservas",
+      "name": "Registrar → 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/reservas",
+      "description": "fecha_funcion (entorno Local) debe estar entre mañana y 30 días.",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"clienteId\": 3,\n  \"fechaFuncion\": \"{{ _.fecha_funcion }}\",\n  \"detalles\": [\n    {\n      \"peliculaId\": 5,\n      \"cantidad\": 1\n    }\n  ]\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 18
+    },
+    {
+      "_id": "req_reserva_rollback",
+      "_type": "request",
+      "parentId": "fld_reservas",
+      "name": "Sin boletos → 409 y ROLLBACK (no descuenta nada)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/reservas",
+      "description": "fecha_funcion (entorno Local) debe estar entre mañana y 30 días. La película 4 tiene 1 boleto: falla el segundo detalle y el primero se deshace.",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"clienteId\": 2,\n  \"fechaFuncion\": \"{{ _.fecha_funcion }}\",\n  \"detalles\": [\n    {\n      \"peliculaId\": 3,\n      \"cantidad\": 1\n    },\n    {\n      \"peliculaId\": 4,\n      \"cantidad\": 5\n    }\n  ]\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 19
+    },
+    {
+      "_id": "req_cancelacion",
+      "_type": "request",
+      "parentId": "fld_reservas",
+      "name": "Registrar cancelación",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/reservas/4/cancelacion",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 20
+    },
+    {
+      "_id": "req_registro",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "Crear cuenta (público, siempre TAQUILLERO) → 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/auth/registro",
+      "description": "Sin token. La segunda vez responde 409 en cedula.",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cedula\": \"0931811087\",\n  \"nombre\": \"Marcelo Díaz\",\n  \"username\": \"mdiaz\",\n  \"password\": \"Prueba2026\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 21
+    },
+    {
+      "_id": "req_carga_peliculas",
+      "_type": "request",
+      "parentId": "fld_carga",
+      "name": "Lote de películas (1 buena, 2 malas) → 200 por fila",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/carga/peliculas",
+      "description": "La respuesta trae correctas, errores, tiempoServidorMs y el resultado de cada fila. La segunda vez la fila 2 sale como código repetido.",
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"fila\": 2,\n    \"codigo\": \"9780141439518\",\n    \"titulo\": \"Roma\",\n    \"director\": \"Alfonso Cuarón\",\n    \"nacionalidadDirector\": \"Mexicana\",\n    \"anioEstreno\": \"2018\",\n    \"genero\": \"DRAMA\",\n    \"precioEntrada\": \"5.50\",\n    \"boletos\": \"3\"\n  },\n  {\n    \"fila\": 3,\n    \"codigo\": \"9780307474720\",\n    \"titulo\": \"código malo\",\n    \"director\": \"Director Uno\",\n    \"nacionalidadDirector\": \"\",\n    \"anioEstreno\": \"2001\",\n    \"genero\": \"DRAMA\",\n    \"precioEntrada\": \"10\",\n    \"boletos\": \"1\"\n  },\n  {\n    \"fila\": 4,\n    \"codigo\": \"9788420412146\",\n    \"titulo\": \"Año en letras\",\n    \"director\": \"Director Dos\",\n    \"nacionalidadDirector\": \"\",\n    \"anioEstreno\": \"dos mil\",\n    \"genero\": \"DOCUMENTAL\",\n    \"precioEntrada\": \"9.90\",\n    \"boletos\": \"2\"\n  }\n]"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 22
+    },
+    {
+      "_id": "req_carga_clientes",
+      "_type": "request",
+      "parentId": "fld_carga",
+      "name": "Lote de clientes (cédula inválida) → 200 por fila",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/carga/clientes",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"fila\": 2,\n    \"cedula\": \"1706543210\",\n    \"nombre\": \"Rosa\",\n    \"apellido\": \"Benítez\",\n    \"correo\": \"rosa.benitez@correo.ec\",\n    \"telefono\": \"0991112233\"\n  },\n  {\n    \"fila\": 3,\n    \"cedula\": \"1710034066\",\n    \"nombre\": \"Cédula\",\n    \"apellido\": \"Inválida\",\n    \"correo\": \"mala@correo.ec\",\n    \"telefono\": \"\"\n  }\n]"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 23
+    },
+    {
+      "_id": "req_carga_directores",
+      "_type": "request",
+      "parentId": "fld_carga",
+      "name": "Lote de directores → 200 por fila",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/carga/directores",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"fila\": 2,\n    \"nombre\": \"Mario Vargas Llosa\",\n    \"nacionalidad\": \"Peruana\"\n  },\n  {\n    \"fila\": 3,\n    \"nombre\": \"Guillermo del Toro\",\n    \"nacionalidad\": \"Mexicana\"\n  }\n]"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 24
+    },
+    {
+      "_id": "req_carga_reservas",
+      "_type": "request",
+      "parentId": "fld_carga",
+      "name": "Lote de reservas (filas con el mismo código = una reserva)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/carga/reservas",
+      "description": "P-001 se guarda (reserva + 2 detalles). P-002 pide 2 Interstellar y solo hay 1: 409 y rollback de esa reserva.",
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"fila\": 2,\n    \"codigo\": \"P-001\",\n    \"cedulaCliente\": \"1713175071\",\n    \"fechaFuncion\": \"{{ _.fecha_funcion }}\",\n    \"codigoPelicula\": \"9780307474728\",\n    \"cantidad\": \"1\"\n  },\n  {\n    \"fila\": 3,\n    \"codigo\": \"P-001\",\n    \"cedulaCliente\": \"1713175071\",\n    \"fechaFuncion\": \"{{ _.fecha_funcion }}\",\n    \"codigoPelicula\": \"9788497592208\",\n    \"cantidad\": \"1\"\n  },\n  {\n    \"fila\": 4,\n    \"codigo\": \"P-002\",\n    \"cedulaCliente\": \"0150000214\",\n    \"fechaFuncion\": \"{{ _.fecha_funcion }}\",\n    \"codigoPelicula\": \"9788437604572\",\n    \"cantidad\": \"2\"\n  }\n]"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 25
+    },
+    {
+      "_id": "req_carga_usuarios",
+      "_type": "request",
+      "parentId": "fld_carga",
+      "name": "Lote de usuarios (solo ADMIN; 403 si no)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/carga/usuarios",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"fila\": 2,\n    \"cedula\": \"1711223345\",\n    \"nombre\": \"Valeria Andrade\",\n    \"username\": \"vandrade\",\n    \"password\": \"Cine2026\",\n    \"rol\": \"TAQUILLERO\"\n  },\n  {\n    \"fila\": 3,\n    \"cedula\": \"1710034066\",\n    \"nombre\": \"Cédula Inválida\",\n    \"username\": \"cinvalida\",\n    \"password\": \"Cine2026\",\n    \"rol\": \"\"\n  }\n]"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 26
+    },
+    {
+      "_id": "req_carga_vacia",
+      "_type": "request",
+      "parentId": "fld_carga",
+      "name": "Lote vacío → 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/carga/peliculas",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "[]"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 27
+    },
+    {
+      "_id": "req_usuarios",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "Listar usuarios (ADMIN)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/usuarios",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 28
+    },
+    {
+      "_id": "req_usuario_ok",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "Registrar taquillero → 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/usuarios",
+      "description": "Cédula válida (Pichincha). La segunda vez responde 409.",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cedula\": \"1713175071\",\n  \"nombre\": \"Sofía Herrera\",\n  \"username\": \"sherrera\",\n  \"password\": \"Lectura2026\",\n  \"rol\": \"TAQUILLERO\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 29
+    },
+    {
+      "_id": "req_usuario_400",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "Cédula inválida y clave débil → 400 por campo",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/usuarios",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cedula\": \"1710034066\",\n  \"nombre\": \"X1\",\n  \"username\": \"a\",\n  \"password\": \"corta\",\n  \"rol\": \"JEFE\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 30
+    },
+    {
+      "_id": "req_usuario_409",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "Cédula repetida → 409",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/usuarios",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cedula\": \"1704567898\",\n  \"nombre\": \"Otra Persona\",\n  \"username\": \"otra.persona\",\n  \"password\": \"Lectura2026\",\n  \"rol\": \"TAQUILLERO\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 31
+    },
+    {
+      "_id": "req_usuario_desactivar",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "Desactivar cuenta",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/api/v1/usuarios/7/activo",
+      "description": "Usa el id que devolvió \"Registrar taquillero\".",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"activo\": false\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 32
+    },
+    {
+      "_id": "req_login_cine",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "Login como taquillero",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/auth/login",
+      "description": "Ejecuta antes \"Registrar taquillero\" (y que siga activo).",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"sherrera\",\n  \"password\": \"Lectura2026\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 33
+    },
+    {
+      "_id": "req_usuarios_403",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "Taquillero lista usuarios → 403",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/usuarios",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "prefix": "Bearer",
+        "token": "{% response 'body', 'req_login_cine', 'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+      },
+      "description": "Usa el token de \"Login como taquillero\".",
+      "metaSortKey": 34
+    },
+    {
+      "_id": "req_wsdl",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "WSDL",
+      "method": "GET",
+      "url": "{{ _.base_url }}/ws/cine?wsdl",
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 35
+    },
+    {
+      "_id": "req_soap_01_consultarPelicula_ok",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "consultarPelicula-ok",
+      "description": "Consulta una película existente",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/cine",
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:rn=\"http://cine.uio.edu/distribuidora\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <rn:consultarPeliculaRequest>\n      <rn:codigo>9780307474728</rn:codigo>\n    </rn:consultarPeliculaRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 36
+    },
+    {
+      "_id": "req_soap_02_consultarPelicula_inexistente",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "consultarPelicula-inexistente",
+      "description": "código válido que no existe → SOAP Fault",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/cine",
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:rn=\"http://cine.uio.edu/distribuidora\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <rn:consultarPeliculaRequest>\n      <rn:codigo>9780000000002</rn:codigo>\n    </rn:consultarPeliculaRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 37
+    },
+    {
+      "_id": "req_soap_03_consultarPelicula_codigo_invalido",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "consultarPelicula-codigo-invalido",
+      "description": "Formato inválido → SOAP Fault",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/cine",
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:rn=\"http://cine.uio.edu/distribuidora\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <rn:consultarPeliculaRequest>\n      <rn:codigo>12345</rn:codigo>\n    </rn:consultarPeliculaRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 38
+    },
+    {
+      "_id": "req_soap_04_registrarPelicula_ok",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "registrarPelicula-ok",
+      "description": "Registra una película nueva (cambia el código si ya lo registraste)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/cine",
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:rn=\"http://cine.uio.edu/distribuidora\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <rn:registrarPeliculaRequest>\n      <rn:pelicula>\n        <rn:codigo>9789942000019</rn:codigo>\n        <rn:titulo>Pescador</rn:titulo>\n        <rn:director>Sebastián Cordero</rn:director>\n        <rn:nacionalidadDirector>Ecuatoriana</rn:nacionalidadDirector>\n        <rn:anioEstreno>2011</rn:anioEstreno>\n        <rn:genero>DRAMA</rn:genero>\n        <rn:precioEntrada>4.50</rn:precioEntrada>\n        <rn:boletos>3</rn:boletos>\n      </rn:pelicula>\n    </rn:registrarPeliculaRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 39
+    },
+    {
+      "_id": "req_soap_05_registrarPelicula_duplicado",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "registrarPelicula-duplicado",
+      "description": "código que ya existe (UNIQUE) → SOAP Fault",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/cine",
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:rn=\"http://cine.uio.edu/distribuidora\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <rn:registrarPeliculaRequest>\n      <rn:pelicula>\n        <rn:codigo>9780307474728</rn:codigo>\n        <rn:titulo>El laberinto del fauno</rn:titulo>\n        <rn:director>Guillermo del Toro</rn:director>\n        <rn:nacionalidadDirector>Mexicana</rn:nacionalidadDirector>\n        <rn:anioEstreno>2006</rn:anioEstreno>\n        <rn:genero>DRAMA</rn:genero>\n        <rn:precioEntrada>5.50</rn:precioEntrada>\n        <rn:boletos>1</rn:boletos>\n      </rn:pelicula>\n    </rn:registrarPeliculaRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 40
+    },
+    {
+      "_id": "req_soap_06_registrarPelicula_invalido",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "registrarPelicula-invalido",
+      "description": "Varios campos inválidos → SOAP Fault con detalle por campo",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/cine",
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:rn=\"http://cine.uio.edu/distribuidora\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <rn:registrarPeliculaRequest>\n      <rn:pelicula>\n        <rn:codigo>9780000000001</rn:codigo>\n        <rn:titulo>X</rn:titulo>\n        <rn:director>R2-D2</rn:director>\n        <rn:anioEstreno>dos mil</rn:anioEstreno>\n        <rn:genero>MUSICAL</rn:genero>\n        <rn:precioEntrada>-4</rn:precioEntrada>\n        <rn:boletos>5000</rn:boletos>\n      </rn:pelicula>\n    </rn:registrarPeliculaRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 41
+    },
+    {
+      "_id": "req_soap_07_cargarPeliculas_mixto",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "cargarPeliculas-mixto",
+      "description": "Carga masiva: 2 correctas y 2 con error",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/cine",
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:rn=\"http://cine.uio.edu/distribuidora\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <rn:cargarPeliculasRequest>\n      <rn:pelicula>\n        <rn:fila>2</rn:fila>\n        <rn:codigo>9780141439518</rn:codigo>\n        <rn:titulo>Roma</rn:titulo>\n        <rn:director>Alfonso Cuarón</rn:director>\n        <rn:nacionalidadDirector>Mexicana</rn:nacionalidadDirector>\n        <rn:anioEstreno>2018</rn:anioEstreno>\n        <rn:genero>DRAMA</rn:genero>\n        <rn:precioEntrada>5.50</rn:precioEntrada>\n        <rn:boletos>3</rn:boletos>\n      </rn:pelicula>\n      <rn:pelicula>\n        <rn:fila>3</rn:fila>\n        <rn:codigo>9780451524935</rn:codigo>\n        <rn:titulo>Parásitos</rn:titulo>\n        <rn:director>Bong Joon-ho</rn:director>\n        <rn:nacionalidadDirector>Surcoreana</rn:nacionalidadDirector>\n        <rn:anioEstreno>2019</rn:anioEstreno>\n        <rn:genero>DRAMA</rn:genero>\n        <rn:precioEntrada>6.00</rn:precioEntrada>\n        <rn:boletos>4</rn:boletos>\n      </rn:pelicula>\n      <rn:pelicula>\n        <rn:fila>4</rn:fila>\n        <rn:codigo>9780307474728</rn:codigo>\n        <rn:titulo>Repetido</rn:titulo>\n        <rn:director>Guillermo del Toro</rn:director>\n        <rn:nacionalidadDirector>Mexicana</rn:nacionalidadDirector>\n        <rn:anioEstreno>2006</rn:anioEstreno>\n        <rn:genero>DRAMA</rn:genero>\n        <rn:precioEntrada>5.50</rn:precioEntrada>\n        <rn:boletos>1</rn:boletos>\n      </rn:pelicula>\n      <rn:pelicula>\n        <rn:fila>5</rn:fila>\n        <rn:codigo>9780439708180</rn:codigo>\n        <rn:titulo>Coco</rn:titulo>\n        <rn:director>Lee Unkrich</rn:director>\n        <rn:nacionalidadDirector>Estadounidense</rn:nacionalidadDirector>\n        <rn:anioEstreno>2017</rn:anioEstreno>\n        <rn:genero>MUSICAL</rn:genero>\n        <rn:precioEntrada>5.00</rn:precioEntrada>\n        <rn:boletos>5</rn:boletos>\n      </rn:pelicula>\n    </rn:cargarPeliculasRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 42
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Contrato SOAP entre el Cine y la Distribuidora Nacional de Cine (sistema externo).
+  Spring Web Services genera el WSDL a partir de este esquema:
+    - cada par xxxRequest / xxxResponse se convierte en una operación del portType;
+    - los tipos (types) salen de las definiciones de abajo.
+  WSDL: http://localhost:8080/ws/cine?wsdl
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://cine.uio.edu/distribuidora"
+           targetNamespace="http://cine.uio.edu/distribuidora"
+           elementFormDefault="qualified">
+
+    <!-- Pelicula que la Distribuidora quiere registrar. El director va por nombre. -->
+    <xs:complexType name="peliculaNuevo">
+        <xs:sequence>
+            <xs:element name="codigo" type="xs:string"/>
+            <xs:element name="titulo" type="xs:string"/>
+            <xs:element name="director" type="xs:string"/>
+            <xs:element name="nacionalidadDirector" type="xs:string" minOccurs="0"/>
+            <xs:element name="anioEstreno" type="xs:int"/>
+            <xs:element name="genero" type="tns:genero"/>
+            <xs:element name="precioEntrada" type="xs:decimal"/>
+            <xs:element name="boletos" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Una fila de la carga masiva: el número de fila del CSV y los datos de la película. -->
+    <xs:complexType name="filaPelicula">
+        <xs:sequence>
+            <xs:element name="fila" type="xs:int"/>
+            <xs:element name="codigo" type="xs:string"/>
+            <xs:element name="titulo" type="xs:string"/>
+            <xs:element name="director" type="xs:string"/>
+            <xs:element name="nacionalidadDirector" type="xs:string" minOccurs="0"/>
+            <xs:element name="anioEstreno" type="xs:int"/>
+            <xs:element name="genero" type="tns:genero"/>
+            <xs:element name="precioEntrada" type="xs:decimal"/>
+            <xs:element name="boletos" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Datos reales de una película del cine (respuesta de consultar y registrar). -->
+    <xs:complexType name="datosPelicula">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="codigo" type="xs:string"/>
+            <xs:element name="titulo" type="xs:string"/>
+            <xs:element name="director" type="xs:string"/>
+            <xs:element name="anioEstreno" type="xs:int"/>
+            <xs:element name="genero" type="tns:genero"/>
+            <xs:element name="precioEntrada" type="xs:decimal"/>
+            <xs:element name="boletosTotal" type="xs:int"/>
+            <xs:element name="boletosDisponibles" type="xs:int"/>
+            <xs:element name="disponible" type="xs:boolean"/>
+            <xs:element name="origen" type="xs:string"/>
+            <xs:element name="fechaRegistro" type="xs:dateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="genero">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="DRAMA"/>
+            <xs:enumeration value="COMEDIA"/>
+            <xs:enumeration value="ROMANCE"/>
+            <xs:enumeration value="DOCUMENTAL"/>
+            <xs:enumeration value="ACCION"/>
+            <xs:enumeration value="CIENCIA_FICCION"/>
+            <xs:enumeration value="ANIMACION"/>
+            <xs:enumeration value="TERROR"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="resultadoFila">
+        <xs:sequence>
+            <xs:element name="fila" type="xs:int"/>
+            <!-- OK o ERROR -->
+            <xs:element name="estado" type="xs:string"/>
+            <xs:element name="id" type="xs:long" minOccurs="0"/>
+            <xs:element name="mensaje" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="errorCampo">
+        <xs:sequence>
+            <xs:element name="campo" type="xs:string"/>
+            <xs:element name="mensaje" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ===================== Operación consultarPelicula ===================== -->
+    <xs:element name="consultarPeliculaRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="codigo" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="consultarPeliculaResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="pelicula" type="tns:datosPelicula"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ===================== Operación registrarPelicula ===================== -->
+    <xs:element name="registrarPeliculaRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="pelicula" type="tns:peliculaNuevo"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="registrarPeliculaResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="mensaje" type="xs:string"/>
+                <xs:element name="pelicula" type="tns:datosPelicula"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ===================== Operación cargarPeliculas (carga masiva) ===================== -->
+    <xs:element name="cargarPeliculasRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="pelicula" type="tns:filaPelicula" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="cargarPeliculasResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="procesados" type="xs:int"/>
+                <xs:element name="correctos" type="xs:int"/>
+                <xs:element name="errores" type="xs:int"/>
+                <xs:element name="tiempoServidorMs" type="xs:decimal"/>
+                <xs:element name="resultado" type="tns:resultadoFila" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Detalle que acompaña a un SOAP Fault de datos inválidos: un error por campo. -->
+    <xs:element name="erroresValidacion">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="error" type="tns:errorCampo" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
