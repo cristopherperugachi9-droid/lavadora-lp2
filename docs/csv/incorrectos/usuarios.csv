@@ -1,0 +1,10 @@
+﻿cedula,nombre,username,password,rol
+1719999996,Cédula Inválida,cinvalida,Cine2026x,TAQUILLERO
+1704567898,Cédula Repetida,cedrepetida,Cine2026x,TAQUILLERO
+1727777771,Usuario Repetido,cmora,Cine2026x,TAQUILLERO
+1728888882,Clave Corta,ccorta,Cine1,TAQUILLERO
+1729999993,Clave Sin Numero,csinnumero,SoloLetras,TAQUILLERO
+1730000005,Clave Muy Larga,clarga,Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1,TAQUILLERO
+1731111116,Rol Raro,rolraro,Cine2026x,JEFE
+1732222227,Usuario Con Espacio,mal usuario,Cine2026x,TAQUILLERO
+1733333338,N4mbre Malo,nombremalo,Cine2026x,TAQUILLERO

@@ -28,8 +28,8 @@ const MAX_PELICULAS = 5;
     <section class="tarjeta">
       <div class="barra-filtros">
         <select [formControl]="filtroEstado" aria-label="Filtrar por estado">
-          <option value="">Todos</option>
-          <option value="ACTIVA">Activos</option>
+          <option value="">Todas</option>
+          <option value="ACTIVA">Activas</option>
           <option value="CANCELADA">Canceladas</option>
         </select>
       </div>
@@ -53,7 +53,7 @@ const MAX_PELICULAS = 5;
                 <td>
                   @if (p.estado === 'CANCELADA') { <span class="etiqueta etq-gris">Cancelada {{ p.fechaCancelacion | date:'dd/MM' }}</span> }
                   @else if (p.vencida) { <span class="etiqueta etq-rojo">Vencida</span> }
-                  @else { <span class="etiqueta etq-verde">Activo</span> }
+                  @else { <span class="etiqueta etq-verde">Activa</span> }
                 </td>
                 <td class="num">{{ p.recargo > 0 ? (p.recargo | currency:'USD':'symbol':'1.2-2') : '—' }}</td>
                 <td>

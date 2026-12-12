@@ -106,7 +106,7 @@ export class RegistroComponent {
     cedula: ['', [Validators.required, cedula]],
     nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(120), Validators.pattern(/^[\p{L} '-]+$/u)]],
     username: ['', [Validators.required, Validators.pattern(/^[a-zA-Z0-9._-]{3,50}$/)]],
-    password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(100), claveSegura]],
+    password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(72), claveSegura]],
     confirmacion: ['', Validators.required],
   }, { validators: clavesIguales });
 

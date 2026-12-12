@@ -52,7 +52,7 @@ import { codigo13, normalizarCodigo } from '../core/validadores';
               @if (l.origen === 'DISTRIBUIDORA') { <span class="etiqueta etq-azul">Distribuidora</span> }
             </div>
             <div class="fila secundario">
-              <span>Estreno {{ l.anioEstreno }}</span>
+
               <span class="precio">🎟 Entrada {{ l.precioEntrada | currency:'USD':'symbol':'1.2-2' }}</span>
             </div>
             <div class="stock">
@@ -177,7 +177,7 @@ import { codigo13, normalizarCodigo } from '../core/validadores';
     .portada::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .55) 0 8px, transparent 8px 14px); }
     .portada > * { position: relative; z-index: 1; }
     .portada .anio { position: absolute; top: 1.4rem; left: .9rem; font-family: var(--titulo); font-size: 1.1rem; letter-spacing: .08em; color: rgba(255, 255, 255, .85); }
-    .precio { color: var(--dorado); font-weight: 600; }
+    .precio { color: var(--dorado); font-weight: 600; white-space: nowrap; }
     .portada .genero { position: absolute; top: 1.4rem; right: .9rem; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: rgba(0, 0, 0, .25); color: #fff; padding: .15rem .5rem; border-radius: 999px; }
     .portada strong { color: #fff; font-family: var(--titulo); font-weight: 400; font-size: 1.9rem; letter-spacing: .04em; line-height: 1; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0, 0, 0, .3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .portada small { color: rgba(255, 255, 255, .82); font-size: .82rem; }

@@ -1,0 +1,12 @@
+﻿codigo,titulo,director,nacionalidad_director,anio_estreno,genero,precio_entrada,boletos
+9788412345705,Dígito de control malo,Director Uno,Ecuatoriana,2001,DRAMA,5.00,40
+97884123,Código corto,Director Dos,Peruana,2005,DRAMA,5.00,40
+9780307474728,Código repetido,Guillermo del Toro,Mexicana,2006,DRAMA,5.50,40
+9788412345711,Año en letras,Director Tres,Chilena,dos mil,DOCUMENTAL,4.90,30
+9788412345728,Antes del cine,Director Cuatro,Francesa,1850,DOCUMENTAL,4.00,30
+9788412345735,Género que no existe,Director Cinco,Chilena,1999,WESTERN,5.00,30
+9788412345742,Precio negativo,Lucrecia Martel,Argentina,2008,DRAMA,-5,40
+9788412345759,Precio con tres decimales,Lucrecia Martel,Argentina,2008,DRAMA,5.999,40
+9788412345766,Demasiados boletos,Denis Villeneuve,Canadiense,2016,DRAMA,5.00,5000
+9788412345773,X,Denis Villeneuve,Canadiense,2016,DRAMA,5.00,40
+9788412345780,Director con números,Dir3ctor 9,Ecuatoriana,2010,DRAMA,5.00,40

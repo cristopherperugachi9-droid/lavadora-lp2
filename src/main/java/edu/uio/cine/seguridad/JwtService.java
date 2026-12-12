@@ -14,6 +14,7 @@ import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Emite y verifica tokens JWT firmados con HMAC-SHA256 (HS256).
@@ -31,6 +32,8 @@ public class JwtService {
     private final byte[] clave;
     private final long minutos;
     private final JsonMapper json = JsonMapper.builder().build();
+    /** Tokens cerrados antes de vencer (cierre de sesión o inactividad) → segundo en que vencen. */
+    private final Map<String, Long> revocados = new ConcurrentHashMap<>();
 
     public JwtService(@Value("${cine.jwt.clave}") String clave,
                       @Value("${cine.jwt.minutos:120}") long minutos) {
@@ -78,7 +81,7 @@ public class JwtService {
             @SuppressWarnings("unchecked")
             Map<String, Object> c = json.readValue(B64D.decode(partes[1]), Map.class);
             long exp = ((Number) c.get("exp")).longValue();
-            if (Instant.now().getEpochSecond() >= exp) {
+            if (Instant.now().getEpochSecond() >= exp || revocados.containsKey(partes[2])) {
                 return Optional.empty();
             }
             return Optional.of(new UsuarioAutenticado(((Number) c.get("uid")).longValue(),
@@ -86,6 +89,22 @@ public class JwtService {
         } catch (RuntimeException e) {
             return Optional.empty();
         }
+    }
+
+    /**
+     * Revoca un token auténtico hasta su vencimiento (se guarda su firma, que lo identifica).
+     * Los ya vencidos se limpian de la lista en cada llamada para que no crezca sin límite.
+     */
+    public void revocar(String token) {
+        if (verificar(token).isEmpty()) {
+            return;
+        }
+        String[] partes = token.split("\\.");
+        @SuppressWarnings("unchecked")
+        Map<String, Object> c = json.readValue(B64D.decode(partes[1]), Map.class);
+        long ahora = Instant.now().getEpochSecond();
+        revocados.values().removeIf(exp -> exp <= ahora);
+        revocados.put(partes[2], ((Number) c.get("exp")).longValue());
     }
 
     private byte[] firmar(String datos) {

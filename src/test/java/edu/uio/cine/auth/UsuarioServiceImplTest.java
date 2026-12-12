@@ -105,5 +105,11 @@ class UsuarioServiceImplTest {
         @Override
         public void cambiarActivo(long id, boolean activo) {
         }
+
+        @Override
+        public void actualizarHash(long id, String passwordHash) {
+            datos.replaceAll(u -> u.id() == id ? new Usuario(u.id(), u.cedula(), u.username(), u.nombre(), passwordHash,
+                    u.rol(), u.activo(), u.creadoEn()) : u);
+        }
     }
 }

@@ -1,0 +1,10 @@
+﻿cedula,nombre,apellido,correo,telefono
+1711111111,Cédula,Inválida,cedula.mala@correo.ec,0991234567
+2511111110,Provincia,Inexistente,provincia@correo.ec,0991234567
+17111111,Cédula,Corta,cedula.corta@correo.ec,0991234567
+1713175071,Lucía,Repetida,otra.lucia@correo.ec,0990001112
+1722222229,Correo,Repetido,maria.quishpe@correo.ec,0990001113
+1723333330,Mario,SinArroba,mario.correo.ec,0991231234
+1724444441,J0rge,Números,jorge.n@correo.ec,0991231235
+1725555559,Teléfono,Corto,tel.corto@correo.ec,12345
+1726666660,,SinNombre,sin.nombre@correo.ec,0991231236

@@ -68,7 +68,7 @@ Los secretos **no están en el código**: se leen de variables de entorno. Copia
 | `ADMIN_CEDULA` | no | `1722334453` (debe ser una cédula ecuatoriana válida) |
 
 Al arrancar, si no existe, se crea el usuario `ADMIN_USUARIO` con la contraseña `ADMIN_CLAVE`
-(guardada con PBKDF2, nunca en texto plano) y la cédula `ADMIN_CEDULA`. Si la cédula no es válida, el
+(guardada con BCrypt, nunca en texto plano) y la cédula `ADMIN_CEDULA`. Si la cédula no es válida, el
 administrador no se crea y el registro lo indica.
 
 ```powershell
@@ -98,6 +98,23 @@ en las demás peticiones como `Authorization: Bearer <token>`.
 | `GET /api/v1/reservas?estado=ACTIVA`, `GET /api/v1/reservas/{id}` | 200 / 404 |
 | `POST /api/v1/reservas` | 201; 400; **409 y rollback** si una película no tiene boletos |
 | `POST /api/v1/reservas/{id}/cancelacion` | 200 (repone boletos, calcula el recargo); 409 si ya se canceló |
+| `POST /api/v1/auth/logout` | 204; el token queda revocado y desde ahí recibe 401 |
+
+### Seguridad de contraseñas y sesión
+
+- **BCrypt (costo 12)** en `seguridad/PasswordHasher` (dependencia `spring-security-crypto`, sin activar Spring
+  Security): registro, alta de usuarios y administrador inicial guardan `$2a$12$<salt 22><hash 31>` (60 caracteres).
+  El **salt** lo genera BCrypt, es aleatorio y distinto para cada contraseña y viaja dentro del hash, así que el
+  login lo verifica con `BCrypt.matches` sin columnas extra. BCrypt solo usa 72 bytes, por eso la contraseña admite
+  de 8 a 72 caracteres (Angular, `@Size` y `PasswordHasher`).
+- **Base de datos sin cambios de esquema**: `usuario.password_hash VARCHAR(200)` ya admite el hash BCrypt. Las
+  cuentas antiguas en PBKDF2 (`pbkdf2_sha256$…`) siguen entrando y, en su primer login correcto, el hash se
+  reemplaza por uno BCrypt (`UsuarioRepository.actualizarHash`).
+- **Cierre por inactividad**: el front (`core/inactividad.service.ts`) cierra la sesión tras **20 segundos** sin
+  movimiento del mouse, clics, teclas, rueda, scroll o toques; cada interacción reinicia el contador. Al cerrar
+  llama a `POST /auth/logout` (el backend revoca el token en `JwtService`), borra la sesión de `sessionStorage`,
+  reemplaza la página actual por `/login?motivo=inactividad` (con el aviso) y el `authGuard` bloquea las rutas
+  protegidas.
 | `POST /api/v1/auth/registro` (público) | 201: crea una cuenta **TAQUILLERO** (ignora cualquier rol); 400 cédula inválida o clave débil; 409 cédula o usuario repetidos |
 | `POST /api/v1/carga/{directores,peliculas,clientes,reservas,usuarios}` | Un endpoint por tabla. 200 con el resultado de cada fila (línea, correcto, id o motivo) y `tiempoServidorMs`; 400 si el lote está vacío o pasa de 500 filas; 403 en `usuarios` si no eres ADMIN |
 | `GET /api/v1/usuarios` | 200 (solo ADMIN); **403** para un taquillero |

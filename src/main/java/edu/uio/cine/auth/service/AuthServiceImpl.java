@@ -31,8 +31,17 @@ public class AuthServiceImpl implements AuthService {
                 .filter(Usuario::activo)
                 .filter(x -> hasher.coincide(datos.password(), x.passwordHash()))
                 .orElseThrow(CredencialesInvalidasException::new);
+        if (hasher.necesitaActualizar(u.passwordHash())) {
+            // Cuenta creada con el formato anterior (PBKDF2): se vuelve a guardar con BCrypt y su propio salt.
+            usuarios.actualizarHash(u.id(), hasher.cifrar(datos.password()));
+        }
         JwtService.TokenEmitido token = jwt.emitir(new UsuarioAutenticado(u.id(), u.username(), u.nombre(), u.rol()));
         return new LoginResponse(token.token(), token.expira(), u.username(), u.nombre(), u.rol());
+    }
+
+    @Override
+    public void cerrarSesion(String token) {
+        jwt.revocar(token);
     }
 
     @Override

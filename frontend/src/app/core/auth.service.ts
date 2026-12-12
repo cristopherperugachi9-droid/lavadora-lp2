@@ -29,10 +29,19 @@ export class AuthService {
     );
   }
 
-  cerrarSesion(motivo?: 'expirada'): void {
+  /**
+   * Cierra la sesión: revoca el token en el servidor (sin esperar respuesta),
+   * borra las credenciales guardadas y vuelve al login sin dejar la página
+   * protegida en el historial.
+   */
+  cerrarSesion(motivo?: 'expirada' | 'inactividad'): void {
+    if (this.token && motivo !== 'expirada') {
+      // El interceptor agrega el token: se suscribe antes de borrarlo.
+      this.http.post('/api/v1/auth/logout', null).subscribe({ error: () => undefined });
+    }
     sessionStorage.removeItem(CLAVE);
     this.sesion.set(null);
-    this.router.navigate(['/login'], motivo ? { queryParams: { motivo } } : {});
+    this.router.navigate(['/login'], { replaceUrl: true, ...(motivo ? { queryParams: { motivo } } : {}) });
   }
 
   private leer(): Sesion | null {

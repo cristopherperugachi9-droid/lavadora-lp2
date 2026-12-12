@@ -96,7 +96,7 @@
     <text x="12" y="74" class="col">cedula · UQ · CK 10 dígitos</text><text x="278" y="74" class="tipo" text-anchor="end">VARCHAR(10)</text>
     <text x="12" y="96" class="col">username · UQ · CK</text><text x="278" y="96" class="tipo" text-anchor="end">VARCHAR(50)</text>
     <text x="12" y="118" class="col">nombre</text><text x="278" y="118" class="tipo" text-anchor="end">VARCHAR(120)</text>
-    <text x="12" y="140" class="col">password_hash (PBKDF2)</text><text x="278" y="140" class="tipo" text-anchor="end">VARCHAR(200)</text>
+    <text x="12" y="140" class="col">password_hash (BCrypt)</text><text x="278" y="140" class="tipo" text-anchor="end">VARCHAR(200)</text>
     <text x="12" y="162" class="col">rol · CK ADMIN | BIBLIOT.</text><text x="278" y="162" class="tipo" text-anchor="end">VARCHAR(15)</text>
     <text x="12" y="184" class="col">activo · CK activo ⇒ tiene clave</text><text x="278" y="184" class="tipo" text-anchor="end">BOOLEAN</text>
     <text x="12" y="206" class="col">creado_en</text><text x="278" y="206" class="tipo" text-anchor="end">TIMESTAMP</text>

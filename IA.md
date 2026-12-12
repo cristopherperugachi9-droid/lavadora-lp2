@@ -21,6 +21,9 @@ inventado.
   (código de película EAN-13, géneros de cine, año desde 1888, recargo por cancelación tardía).
 - **Pruebas**: pruebas unitarias con JUnit adaptadas (incluida `RecargoTest`) y compilación del front.
 - **Documentación**: README, colección de Insomnia, sobres SOAP y CSV de ejemplo.
+- **Mejoras de seguridad**: contraseñas con BCrypt (salt propio por contraseña y migración de hashes PBKDF2 al
+  iniciar sesión), `POST /auth/logout` con revocación del token y cierre automático de sesión tras 20 s de
+  inactividad en Angular; pruebas `PasswordHasherTest`, `AuthServiceImplTest` y `JwtServiceTest`.
 
 ## 3. Prompts usados (copiados tal cual)
 

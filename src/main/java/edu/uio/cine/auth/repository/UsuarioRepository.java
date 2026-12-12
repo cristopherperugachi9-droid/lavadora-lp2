@@ -20,4 +20,7 @@ public interface UsuarioRepository {
     Usuario guardar(Usuario usuario);
 
     void cambiarActivo(long id, boolean activo);
+
+    /** Reemplaza el hash guardado (se usa para pasar cuentas antiguas a BCrypt al iniciar sesión). */
+    void actualizarHash(long id, String passwordHash);
 }
