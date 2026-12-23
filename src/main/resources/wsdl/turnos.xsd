@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Contrato SOAP del módulo Lavadora de Autos.
+  Spring-WS genera el WSDL a partir de este esquema: el par consultarTurnoPorCodigoRequest /
+  consultarTurnoPorCodigoResponse se convierte en la operación consultarTurnoPorCodigo.
+  WSDL: http://localhost:8095/ws/turnos?wsdl
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://cine.uio.edu/lavadora"
+           targetNamespace="http://cine.uio.edu/lavadora"
+           elementFormDefault="qualified">
+
+    <xs:element name="consultarTurnoPorCodigoRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="codigo" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="consultarTurnoPorCodigoResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="turno" type="tns:turno"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="turno">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="codigo" type="xs:string"/>
+            <xs:element name="placa" type="xs:string"/>
+            <xs:element name="clienteNombre" type="xs:string"/>
+            <xs:element name="fechaIngreso" type="xs:dateTime"/>
+            <xs:element name="minutos" type="xs:int"/>
+            <xs:element name="estado" type="tns:estado"/>
+            <xs:element name="bahiaNombre" type="xs:string"/>
+            <xs:element name="bahiaTarifa" type="xs:decimal"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="estado">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="EN_PROCESO"/>
+            <xs:enumeration value="TERMINADO"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

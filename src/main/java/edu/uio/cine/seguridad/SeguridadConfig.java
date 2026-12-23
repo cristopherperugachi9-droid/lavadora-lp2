@@ -14,7 +14,7 @@ import java.util.List;
 
 /**
  * Registra los filtros de la aplicación, en este orden:
- * 1) CORS (responde los preflight del navegador, también para /ws), 2) JWT para /api/v1/**.
+ * 1) CORS (responde los preflight del navegador, también para /ws), 2) JWT para /api/v1/** y /ws/turnos.
  */
 @Configuration
 public class SeguridadConfig {
@@ -38,7 +38,7 @@ public class SeguridadConfig {
     @Bean
     public FilterRegistrationBean<JwtFiltro> filtroJwt(JwtService jwtService) {
         FilterRegistrationBean<JwtFiltro> registro = new FilterRegistrationBean<>(new JwtFiltro(jwtService));
-        registro.addUrlPatterns("/api/*");
+        registro.addUrlPatterns("/api/*", "/ws/turnos");
         registro.setOrder(Ordered.HIGHEST_PRECEDENCE + 10);
         return registro;
     }
