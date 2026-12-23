@@ -41,7 +41,9 @@ La propia IA corrigió su código tras probarlo (ver la sección 7). Eso no cuen
 ## 6. Cómo se verificó
 
 La IA ejecutó las pruebas de [docs/PRUEBAS.md](docs/PRUEBAS.md): `psql`, 86 pruebas unitarias, peticiones REST y SOAP
-con casos inválidos, concurrencia y recorrido en el navegador. No usó las aplicaciones Insomnia ni SoapUI.
+con casos inválidos, concurrencia y recorrido en el navegador. En Insomnia envió 21 de las 25 peticiones de la colección
+(faltaron las que usan la clave de administrador y crear operador). Ahí apareció un error suyo: los identificadores cortos
+de la colección rompían el paso del token al importar; lo corrigió. No usó SoapUI.
 
 **✍️ Completa el estudiante.** Qué probaste tú en Insomnia, SoapUI, psql o el navegador, y qué resultado viste:
 

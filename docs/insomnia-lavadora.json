@@ -4,7 +4,7 @@
   "__export_source": "lavadora-lp2",
   "resources": [
     {
-      "_id": "wrk_lavadora",
+      "_id": "wrk_d154b13649a324db65aebf82764b04c7",
       "_type": "workspace",
       "parentId": null,
       "name": "Lavadora de Autos LP2",
@@ -12,16 +12,16 @@
       "scope": "collection"
     },
     {
-      "_id": "env_lav_base",
+      "_id": "env_dee24e747803e18bf533b0614cd938d1",
       "_type": "environment",
-      "parentId": "wrk_lavadora",
+      "parentId": "wrk_d154b13649a324db65aebf82764b04c7",
       "name": "Base Environment",
       "data": {}
     },
     {
-      "_id": "env_lav_local",
+      "_id": "env_3055a196c0683e134ab0e95a49e82673",
       "_type": "environment",
-      "parentId": "env_lav_base",
+      "parentId": "env_dee24e747803e18bf533b0614cd938d1",
       "name": "Local",
       "data": {
         "base_url": "http://localhost:8095",
@@ -32,16 +32,16 @@
       }
     },
     {
-      "_id": "f1",
+      "_id": "fld_42c2baaa6806e800bf2abd463bdc2f3b",
       "_type": "request_group",
-      "parentId": "wrk_lavadora",
+      "parentId": "wrk_d154b13649a324db65aebf82764b04c7",
       "name": "1. Autenticación",
       "metaSortKey": 3
     },
     {
-      "_id": "req_login_admin",
+      "_id": "req_bbe849fa1cddda49a680506ae345ace7",
       "_type": "request",
-      "parentId": "f1",
+      "parentId": "fld_42c2baaa6806e800bf2abd463bdc2f3b",
       "name": "Login administrador → 200",
       "method": "POST",
       "url": "{{ _.base_url }}/api/v1/auth/login",
@@ -60,9 +60,9 @@
       "metaSortKey": 4
     },
     {
-      "_id": "req_registro",
+      "_id": "req_19aa73485d1cacea9e9c768ad7dd516e",
       "_type": "request",
-      "parentId": "f1",
+      "parentId": "fld_42c2baaa6806e800bf2abd463bdc2f3b",
       "name": "Crear operador (solo la primera vez) → 201, luego 409",
       "method": "POST",
       "url": "{{ _.base_url }}/api/v1/auth/registro",
@@ -81,9 +81,9 @@
       "metaSortKey": 5
     },
     {
-      "_id": "req_login_operador",
+      "_id": "req_d4e95d27ce7f1d2eb14e0d1f5e946188",
       "_type": "request",
-      "parentId": "f1",
+      "parentId": "fld_42c2baaa6806e800bf2abd463bdc2f3b",
       "name": "Login operador → 200",
       "method": "POST",
       "url": "{{ _.base_url }}/api/v1/auth/login",
@@ -102,16 +102,16 @@
       "metaSortKey": 6
     },
     {
-      "_id": "f2",
+      "_id": "fld_22b36dd7356a499a95d9d8eee60d6899",
       "_type": "request_group",
-      "parentId": "wrk_lavadora",
+      "parentId": "wrk_d154b13649a324db65aebf82764b04c7",
       "name": "2. Turnos: casos correctos (en orden)",
       "metaSortKey": 7
     },
     {
-      "_id": "req_bahias",
+      "_id": "req_05b39767abfe1efa30c0c434a7cd0f91",
       "_type": "request",
-      "parentId": "f2",
+      "parentId": "fld_22b36dd7356a499a95d9d8eee60d6899",
       "name": "Listar bahías → 200",
       "method": "GET",
       "url": "{{ _.base_url }}/api/v1/bahias",
@@ -120,15 +120,15 @@
       "headers": [],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 8
     },
     {
-      "_id": "req_listar",
+      "_id": "req_f03f5bbe04319200d693984bee5820f6",
       "_type": "request",
-      "parentId": "f2",
+      "parentId": "fld_22b36dd7356a499a95d9d8eee60d6899",
       "name": "Listar turnos → 200",
       "method": "GET",
       "url": "{{ _.base_url }}/api/v1/turnos",
@@ -137,15 +137,15 @@
       "headers": [],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 9
     },
     {
-      "_id": "req_crear",
+      "_id": "req_33caa50ecf4dfcf799d1162a290d8a25",
       "_type": "request",
-      "parentId": "f2",
+      "parentId": "fld_22b36dd7356a499a95d9d8eee60d6899",
       "name": "Crear turno → 201 + Location",
       "method": "POST",
       "url": "{{ _.base_url }}/api/v1/turnos",
@@ -162,35 +162,35 @@
       ],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 10
     },
     {
-      "_id": "req_id",
+      "_id": "req_9df7a36a669adff893db72a660b11407",
       "_type": "request",
-      "parentId": "f2",
+      "parentId": "fld_22b36dd7356a499a95d9d8eee60d6899",
       "name": "Buscar por id → 200",
       "method": "GET",
-      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_crear', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_33caa50ecf4dfcf799d1162a290d8a25', 'b64::JC5pZA==::46b', 'never', 60 %}",
       "description": "",
       "body": {},
       "headers": [],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 11
     },
     {
-      "_id": "req_editar",
+      "_id": "req_eabaff859f4cd2e17d56782635cec18c",
       "_type": "request",
-      "parentId": "f2",
+      "parentId": "fld_22b36dd7356a499a95d9d8eee60d6899",
       "name": "Editar turno → 200",
       "method": "PUT",
-      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_crear', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_33caa50ecf4dfcf799d1162a290d8a25', 'b64::JC5pZA==::46b', 'never', 60 %}",
       "description": "",
       "body": {
         "mimeType": "application/json",
@@ -204,22 +204,22 @@
       ],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 12
     },
     {
-      "_id": "f3",
+      "_id": "fld_bbdc6374607af3aa30ec93700b0b9b13",
       "_type": "request_group",
-      "parentId": "wrk_lavadora",
+      "parentId": "wrk_d154b13649a324db65aebf82764b04c7",
       "name": "3. Casos inválidos",
       "metaSortKey": 13
     },
     {
-      "_id": "req_400",
+      "_id": "req_42c1304f90211cce836aab8f3d326c40",
       "_type": "request",
-      "parentId": "f3",
+      "parentId": "fld_bbdc6374607af3aa30ec93700b0b9b13",
       "name": "Todos los campos mal → 400 por campo",
       "method": "POST",
       "url": "{{ _.base_url }}/api/v1/turnos",
@@ -236,15 +236,15 @@
       ],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 14
     },
     {
-      "_id": "req_placa",
+      "_id": "req_7ed1fcf7a30806967e1d684417aaf4d6",
       "_type": "request",
-      "parentId": "f3",
+      "parentId": "fld_bbdc6374607af3aa30ec93700b0b9b13",
       "name": "Placa incorrecta → 400",
       "method": "POST",
       "url": "{{ _.base_url }}/api/v1/turnos",
@@ -261,15 +261,15 @@
       ],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 15
     },
     {
-      "_id": "req_min",
+      "_id": "req_ac128e73136b74c5aef96c37efa98ff9",
       "_type": "request",
-      "parentId": "f3",
+      "parentId": "fld_bbdc6374607af3aa30ec93700b0b9b13",
       "name": "Minutos fuera de rango → 400",
       "method": "POST",
       "url": "{{ _.base_url }}/api/v1/turnos",
@@ -286,15 +286,15 @@
       ],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 16
     },
     {
-      "_id": "req_bahia400",
+      "_id": "req_312d8d83fce1bffdd0cc4a03b4524cf9",
       "_type": "request",
-      "parentId": "f3",
+      "parentId": "fld_bbdc6374607af3aa30ec93700b0b9b13",
       "name": "Bahía inexistente → 400",
       "method": "POST",
       "url": "{{ _.base_url }}/api/v1/turnos",
@@ -311,15 +311,15 @@
       ],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 17
     },
     {
-      "_id": "req_404",
+      "_id": "req_42be19a675764e8a6d9f3b14cfdfaac6",
       "_type": "request",
-      "parentId": "f3",
+      "parentId": "fld_bbdc6374607af3aa30ec93700b0b9b13",
       "name": "Id inexistente → 404",
       "method": "GET",
       "url": "{{ _.base_url }}/api/v1/turnos/99999",
@@ -328,15 +328,15 @@
       "headers": [],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 18
     },
     {
-      "_id": "req_dup",
+      "_id": "req_0794ad26e5c2dec46df9158b4ffe5555",
       "_type": "request",
-      "parentId": "f3",
+      "parentId": "fld_bbdc6374607af3aa30ec93700b0b9b13",
       "name": "Código duplicado → 409",
       "method": "POST",
       "url": "{{ _.base_url }}/api/v1/turnos",
@@ -353,15 +353,15 @@
       ],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 19
     },
     {
-      "_id": "req_ocupada",
+      "_id": "req_38f060e2122da896333311522378d03f",
       "_type": "request",
-      "parentId": "f3",
+      "parentId": "fld_bbdc6374607af3aa30ec93700b0b9b13",
       "name": "Bahía ocupada → 409 (regla de negocio)",
       "method": "POST",
       "url": "{{ _.base_url }}/api/v1/turnos",
@@ -378,22 +378,22 @@
       ],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 20
     },
     {
-      "_id": "f4",
+      "_id": "fld_a4f10e892ee5c35a5efa7bb4c5bb4ffc",
       "_type": "request_group",
-      "parentId": "wrk_lavadora",
+      "parentId": "wrk_d154b13649a324db65aebf82764b04c7",
       "name": "4. Seguridad",
       "metaSortKey": 21
     },
     {
-      "_id": "req_401",
+      "_id": "req_769a1ef6fcbeae1fbc2f86903cb3b3c1",
       "_type": "request",
-      "parentId": "f4",
+      "parentId": "fld_a4f10e892ee5c35a5efa7bb4c5bb4ffc",
       "name": "Listar sin token → 401",
       "method": "GET",
       "url": "{{ _.base_url }}/api/v1/turnos",
@@ -404,9 +404,9 @@
       "metaSortKey": 22
     },
     {
-      "_id": "req_401b",
+      "_id": "req_d47c2280d45f27e0c9674698b01edf37",
       "_type": "request",
-      "parentId": "f4",
+      "parentId": "fld_a4f10e892ee5c35a5efa7bb4c5bb4ffc",
       "name": "Bahías sin token → 401",
       "method": "GET",
       "url": "{{ _.base_url }}/api/v1/bahias",
@@ -417,9 +417,9 @@
       "metaSortKey": 23
     },
     {
-      "_id": "req_401c",
+      "_id": "req_72fff5b13b9c0e91892317b6b4ab0ed1",
       "_type": "request",
-      "parentId": "f4",
+      "parentId": "fld_a4f10e892ee5c35a5efa7bb4c5bb4ffc",
       "name": "Eliminar sin token → 401",
       "method": "DELETE",
       "url": "{{ _.base_url }}/api/v1/turnos/1",
@@ -430,33 +430,33 @@
       "metaSortKey": 24
     },
     {
-      "_id": "req_403",
+      "_id": "req_471b79fb9015fa8997ae80805fa2b464",
       "_type": "request",
-      "parentId": "f4",
+      "parentId": "fld_a4f10e892ee5c35a5efa7bb4c5bb4ffc",
       "name": "Eliminar como operador → 403",
       "method": "DELETE",
-      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_crear', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_33caa50ecf4dfcf799d1162a290d8a25', 'b64::JC5pZA==::46b', 'never', 60 %}",
       "description": "",
       "body": {},
       "headers": [],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 25
     },
     {
-      "_id": "f5",
+      "_id": "fld_b26873230c76b726998a7cb3e8ae4d8f",
       "_type": "request_group",
-      "parentId": "wrk_lavadora",
+      "parentId": "wrk_d154b13649a324db65aebf82764b04c7",
       "name": "5. SOAP consultarTurnoPorCodigo",
       "metaSortKey": 26
     },
     {
-      "_id": "req_wsdl",
+      "_id": "req_f17cfcd3a9e1cbc96e19b00013cf5856",
       "_type": "request",
-      "parentId": "f5",
+      "parentId": "fld_b26873230c76b726998a7cb3e8ae4d8f",
       "name": "WSDL → 200",
       "method": "GET",
       "url": "{{ _.base_url }}/ws/turnos?wsdl",
@@ -467,9 +467,9 @@
       "metaSortKey": 27
     },
     {
-      "_id": "req_soap",
+      "_id": "req_2682dd27f59bb5f7ea64f48ff9ece4c2",
       "_type": "request",
-      "parentId": "f5",
+      "parentId": "fld_b26873230c76b726998a7cb3e8ae4d8f",
       "name": "Código existente → 200 con datos reales",
       "method": "POST",
       "url": "{{ _.base_url }}/ws/turnos",
@@ -486,15 +486,15 @@
       ],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 28
     },
     {
-      "_id": "req_soap_no",
+      "_id": "req_9aa9a820872aa286464c50af01d7e101",
       "_type": "request",
-      "parentId": "f5",
+      "parentId": "fld_b26873230c76b726998a7cb3e8ae4d8f",
       "name": "Código inexistente → 500 con SOAP Fault",
       "method": "POST",
       "url": "{{ _.base_url }}/ws/turnos",
@@ -511,15 +511,15 @@
       ],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_d4e95d27ce7f1d2eb14e0d1f5e946188', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 29
     },
     {
-      "_id": "req_soap_401",
+      "_id": "req_eabaee4b74e11a03637b6d7bd081a374",
       "_type": "request",
-      "parentId": "f5",
+      "parentId": "fld_b26873230c76b726998a7cb3e8ae4d8f",
       "name": "Sin token → 401",
       "method": "POST",
       "url": "{{ _.base_url }}/ws/turnos",
@@ -538,42 +538,42 @@
       "metaSortKey": 30
     },
     {
-      "_id": "f6",
+      "_id": "fld_32433638dec7aa7da9ef5d72e0c31a0d",
       "_type": "request_group",
-      "parentId": "wrk_lavadora",
+      "parentId": "wrk_d154b13649a324db65aebf82764b04c7",
       "name": "6. Eliminar (administrador, al final)",
       "metaSortKey": 31
     },
     {
-      "_id": "req_eliminar",
+      "_id": "req_9647e9e1d5daf36902ae9a53e0358bcb",
       "_type": "request",
-      "parentId": "f6",
+      "parentId": "fld_32433638dec7aa7da9ef5d72e0c31a0d",
       "name": "Eliminar como administrador → 204",
       "method": "DELETE",
-      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_crear', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_33caa50ecf4dfcf799d1162a290d8a25', 'b64::JC5pZA==::46b', 'never', 60 %}",
       "description": "",
       "body": {},
       "headers": [],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_admin', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_bbe849fa1cddda49a680506ae345ace7', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 32
     },
     {
-      "_id": "req_eliminar2",
+      "_id": "req_bacee019245df08a368608a88c101da4",
       "_type": "request",
-      "parentId": "f6",
+      "parentId": "fld_32433638dec7aa7da9ef5d72e0c31a0d",
       "name": "Eliminar otra vez → 404",
       "method": "DELETE",
-      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_crear', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_33caa50ecf4dfcf799d1162a290d8a25', 'b64::JC5pZA==::46b', 'never', 60 %}",
       "description": "",
       "body": {},
       "headers": [],
       "authentication": {
         "type": "bearer",
-        "token": "{% response 'body', 'req_login_admin', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token": "{% response 'body', 'req_bbe849fa1cddda49a680506ae345ace7', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
         "prefix": "Bearer"
       },
       "metaSortKey": 33

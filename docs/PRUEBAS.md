@@ -1,7 +1,8 @@
 # Pruebas ejecutadas
 
 Hechas el 23/12/2026 por Claude Code en el equipo del estudiante (PostgreSQL 18.1, JDK 26, Node 24).
-No se probó en las aplicaciones SoapUI ni Insomnia: las peticiones de la colección se enviaron con un script.
+La colección se importó en Insomnia 13.5 y la IA envió ahí 21 de las 25 peticiones, con el código esperado. Las otras 4
+(login de administrador, crear operador y los dos DELETE de administrador) solo se enviaron con un script. No se probó SoapUI.
 
 | Área | Qué se comprobó | Resultado |
 |---|---|---|
