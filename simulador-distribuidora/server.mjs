@@ -3,7 +3,7 @@
 // hable con SOAP sin problemas de CORS. Sin dependencias: solo Node 18+.
 //
 //   node server.mjs                    → http://localhost:4300
-//   PORT=4400 BACKEND=http://host:8080 node server.mjs
+//   PORT=4400 BACKEND=http://host:8095 node server.mjs
 
 import { createServer, request as httpRequest } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -11,7 +11,7 @@ import { extname, join, normalize, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PUERTO = Number(process.env.PORT ?? 4300);
-const BACKEND = new URL(process.env.BACKEND ?? 'http://localhost:8080');
+const BACKEND = new URL(process.env.BACKEND ?? 'http://localhost:8095');
 const PUBLICO = join(dirname(fileURLToPath(import.meta.url)), 'public');
 
 const TIPOS = {

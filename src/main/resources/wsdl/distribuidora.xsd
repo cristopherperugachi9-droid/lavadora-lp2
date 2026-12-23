@@ -4,7 +4,7 @@
   Spring Web Services genera el WSDL a partir de este esquema:
     - cada par xxxRequest / xxxResponse se convierte en una operación del portType;
     - los tipos (types) salen de las definiciones de abajo.
-  WSDL: http://localhost:8080/ws/cine?wsdl
+  WSDL: http://localhost:8095/ws/cine?wsdl
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            xmlns:tns="http://cine.uio.edu/distribuidora"

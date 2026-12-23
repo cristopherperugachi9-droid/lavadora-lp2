@@ -56,7 +56,7 @@ export async function llamar(operacion, cuerpo) {
     resultado.fault = {
       codigo: 'Conexion',
       mensaje: estado === 502 || estado === 0
-        ? 'No hay conexión con el Cine (backend en el puerto 8080).'
+        ? 'No hay conexión con el Cine (backend en el puerto 8095).'
         : `Respuesta no válida del servidor (HTTP ${estado}).`,
       errores: {},
     };

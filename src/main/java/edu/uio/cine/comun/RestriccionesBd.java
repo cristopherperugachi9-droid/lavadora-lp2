@@ -31,7 +31,16 @@ public final class RestriccionesBd {
             Map.entry("uq_detalle_pelicula", new String[]{"detalles", "Una película no puede repetirse en la misma reserva."}),
             Map.entry("uq_usuario_username", new String[]{"username", "Ese nombre de usuario ya existe."}),
             Map.entry("uq_usuario_cedula", new String[]{"cedula", "Ya existe un usuario con esa cédula."}),
-            Map.entry("ck_usuario_cedula", new String[]{"cedula", "La cédula debe tener 10 dígitos."}));
+            Map.entry("ck_usuario_cedula", new String[]{"cedula", "La cédula debe tener 10 dígitos."}),
+            // Módulo lavadora (bd.sql)
+            Map.entry("uq_turno_codigo", new String[]{"codigo", "Ya existe un turno con ese código."}),
+            Map.entry("uq_turno_bahia_en_proceso", new String[]{"bahiaId", "No se puede asignar este turno porque la bahía seleccionada ya tiene un vehículo en proceso de lavado."}),
+            Map.entry("fk_turno_bahia", new String[]{"bahiaId", "La bahía elegida no existe."}),
+            Map.entry("ck_turno_codigo", new String[]{"codigo", "El código debe tener el formato LVD-0001."}),
+            Map.entry("ck_turno_placa", new String[]{"placa", "La placa debe tener el formato AAA-1234."}),
+            Map.entry("ck_turno_cliente", new String[]{"clienteNombre", "El nombre del cliente es demasiado corto."}),
+            Map.entry("ck_turno_minutos", new String[]{"minutos", "Los minutos deben estar entre 10 y 240."}),
+            Map.entry("ck_turno_estado", new String[]{"estado", "El estado debe ser EN_PROCESO o TERMINADO."}));
 
     private RestriccionesBd() {
     }

@@ -22,8 +22,8 @@ import java.io.IOException;
 /**
  * Publica el servicio SOAP para la Distribuidora Nacional de Cine con Spring Web Services.
  *
- *   Endpoint: POST http://localhost:8080/ws/cine   (Content-Type: text/xml)
- *   WSDL:     GET  http://localhost:8080/ws/cine?wsdl   (también /ws/cine.wsdl)
+ *   Endpoint: POST http://localhost:8095/ws/cine   (Content-Type: text/xml)
+ *   WSDL:     GET  http://localhost:8095/ws/cine?wsdl   (también /ws/cine.wsdl)
  */
 @EnableWs
 @Configuration

@@ -9,7 +9,7 @@ import { ApiError } from './modelos';
  */
 export function aplicarErroresServidor(form: FormGroup, err: HttpErrorResponse): string | null {
   const api = err.error as Partial<ApiError> | null;
-  if (err.status === 0) return 'No hay conexión con el servidor. ¿Está encendido el backend en el puerto 8080?';
+  if (err.status === 0) return 'No hay conexión con el servidor. ¿Está encendido el backend en el puerto 8095?';
   if (!api || typeof api !== 'object') return `Error ${err.status} del servidor.`;
 
   const sueltos: string[] = [];
