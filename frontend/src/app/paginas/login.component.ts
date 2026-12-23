@@ -24,7 +24,7 @@ import { mensajeError } from '../core/errores';
             <div class="aviso aviso-error">Tu sesión expiró. Vuelve a ingresar.</div>
           }
           @if (motivo() === 'inactividad') {
-            <div class="aviso aviso-error" role="alert">Tu sesión se cerró por inactividad (20 segundos sin actividad). Vuelve a ingresar.</div>
+            <div class="aviso aviso-error" role="alert">Tu sesión se cerró por inactividad (1 minuto sin actividad). Vuelve a ingresar.</div>
           }
           @if (error()) {
             <div class="aviso aviso-error" role="alert">{{ error() }}</div>
@@ -73,7 +73,7 @@ import { mensajeError } from '../core/errores';
 export class LoginComponent {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  /** ?motivo=expirada (401 del interceptor) o ?motivo=inactividad (20 s sin actividad). */
+  /** ?motivo=expirada (401 del interceptor) o ?motivo=inactividad (1 minuto sin actividad). */
   readonly motivo = input<string>();
 
   readonly enviando = signal(false);

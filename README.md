@@ -65,7 +65,7 @@ npm install
 npm start
 ```
 
-Abre <http://localhost:4260>. Después del ingreso se muestra `/turnos`. La sesión se cierra tras 20 segundos sin
+Abre <http://localhost:4260>. Después del ingreso se muestra `/turnos`. La sesión se cierra tras 1 minuto sin
 actividad: es una función del proyecto base (`frontend/src/app/core/inactividad.service.ts`).
 
 ## 5. Usuarios de prueba por rol

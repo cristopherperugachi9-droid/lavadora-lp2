@@ -3,13 +3,13 @@ import { Injectable, NgZone, effect, inject } from '@angular/core';
 import { AuthService } from './auth.service';
 
 /** Tiempo máximo sin interacción antes de cerrar la sesión. */
-export const INACTIVIDAD_MS = 20_000;
+export const INACTIVIDAD_MS = 60_000;
 
 /** Interacciones que cuentan como actividad: mouse, clics, teclado y scroll. */
 const EVENTOS = ['mousemove', 'mousedown', 'click', 'keydown', 'wheel', 'scroll', 'touchstart'] as const;
 
 /**
- * Cierra la sesión tras 20 s sin actividad. Solo vigila mientras hay sesión;
+ * Cierra la sesión tras 1 minuto sin actividad. Solo vigila mientras hay sesión;
  * cada interacción reinicia el contador. Los listeners corren fuera de la zona
  * de Angular para no disparar detección de cambios en cada movimiento.
  */
