@@ -10,15 +10,15 @@ import { mensajeError } from '../core/errores';
   selector: 'app-login',
   imports: [ReactiveFormsModule, ErrorCampoComponent, RouterLink],
   template: `
-    <div class="pantalla">
+    <div class="pantalla tema-lavadora">
       <div class="brillo b1"></div><div class="brillo b2"></div>
       <section class="panel">
         <form [formGroup]="form" (ngSubmit)="entrar()" novalidate class="tarjeta">
           <span class="logo">
-            <svg viewBox="0 0 24 24"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3.6 8.9l.8-3.3 15.3-3.4.8 3.3z" /></svg>
+            <svg viewBox="0 0 32 32"><path d="M8 3v3M16 2v4M24 3v3M5 17l2.6-6.2A3 3 0 0 1 10.4 9h11.2a3 3 0 0 1 2.8 1.8L27 17M5 17h22a2 2 0 0 1 2 2v6H3v-6a2 2 0 0 1 2-2zM6 25v3M26 25v3M8 21h3M21 21h3" /></svg>
           </span>
-          <h1>Taquilla del cine</h1>
-          <p class="secundario">La función está por empezar: ingresa con tu cuenta del personal.</p>
+          <h1>Lavadora de Autos</h1>
+          <p class="secundario">Ingresa con tu cuenta del personal para administrar los turnos de lavado.</p>
 
           @if (motivo() === 'expirada') {
             <div class="aviso aviso-error">Tu sesión expiró. Vuelve a ingresar.</div>
@@ -90,7 +90,7 @@ export class LoginComponent {
     this.error.set(null);
     const { username, password } = this.form.getRawValue();
     this.auth.iniciarSesion(username.trim(), password).subscribe({
-      next: () => this.router.navigate(['/peliculas']),
+      next: () => this.router.navigate(['/turnos']),
       error: (e: HttpErrorResponse) => {
         this.enviando.set(false);
         this.error.set(e.status === 401 ? 'Usuario o contraseña incorrectos.' : mensajeError(e));

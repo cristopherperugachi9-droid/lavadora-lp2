@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Tema de la lavadora: claro, azul agua. Solo cambia las variables y los adornos
+   de styles.css dentro de .tema-lavadora; las pantallas del cine quedan igual.
+   ========================================================================== */
+.tema-lavadora {
+  --fondo: #edf4f8;
+  --fondo-2: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f1f6f9;
+  --panel-3: #e3edf3;
+  --borde: #d9e5ec;
+  --borde-2: #b4c8d4;
+  --texto: #102a3a;
+  --texto-2: #42596a;
+  --texto-3: #5b7282;
+  --acento: #0878a4;
+  --acento-2: #0878a4;
+  --indigo: #0878a4;
+  --acento-fondo: rgba(8, 120, 164, .16);
+  --dorado: #42596a;
+  --verde: #14734b;
+  --verde-fondo: #e2f5ec;
+  --rojo: #b3261e;
+  --rojo-fondo: #fdecea;
+  --azul: #0a6a93;
+  --azul-fondo: #dff2fa;
+  --sombra: 0 16px 40px rgba(12, 47, 69, .22);
+  --titulo: var(--sans);
+  background: var(--fondo);
+  color: var(--texto);
+  color-scheme: light;
+}
+.tema-lavadora h1 { font-weight: 700; font-size: 1.8rem; letter-spacing: -.02em; line-height: 1.15; text-transform: none; }
+.tema-lavadora .dialogo h2 { font-weight: 700; font-size: 1.3rem; letter-spacing: -.01em; }
+.tema-lavadora .btn { box-shadow: none; }
+.tema-lavadora .btn:focus-visible, .tema-lavadora .cerrar:focus-visible { outline: 3px solid var(--acento-fondo); outline-offset: 1px; }
+.tema-lavadora .cabecera-pagina { padding-bottom: 0; align-items: center; }
+.tema-lavadora .cabecera-pagina::after, .tema-lavadora .cabecera-pagina h1::before { content: none; }
+.tema-lavadora th, .tema-lavadora td { padding: .75rem .6rem; }
+.tema-lavadora th:first-child, .tema-lavadora td:first-child { padding-left: 1rem; }
+.tema-lavadora th { opacity: 1; background: var(--panel-2); }
+.tema-lavadora tbody tr:hover td { background: #f7fbfd; }
+.tema-lavadora .cifra { border-top-width: 1px; border-top-color: var(--borde); }
+.tema-lavadora .cifra::after { content: none; }
+.tema-lavadora .cifra strong { font-weight: 700; font-size: 2rem; letter-spacing: -.02em; line-height: 1.2; }
+.tema-lavadora .aviso-error { color: #8c1d18; border-color: #f0b8b3; }
+.tema-lavadora .velo { background: rgba(12, 47, 69, .5); }
+.tema-lavadora .obligatorio { color: var(--rojo); }
+
+/* Ingreso y registro: sin los telones del cine. */
+.tema-lavadora.pantalla { background: linear-gradient(#0c2f45 0 42%, var(--fondo) 42%); }
+.tema-lavadora.pantalla::before, .tema-lavadora.pantalla::after { content: none; }
+.tema-lavadora.pantalla form { background: var(--panel); backdrop-filter: none; }
+.tema-lavadora.pantalla .logo { box-shadow: none; }
+.tema-lavadora.pantalla .logo svg { stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) {
+  .tema-lavadora .cifras { grid-template-columns: repeat(2, 1fr); }
+}

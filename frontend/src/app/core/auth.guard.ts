@@ -11,7 +11,7 @@ export const authGuard: CanActivateFn = () => {
 /** Con sesión no tiene sentido volver al login. */
 export const invitadoGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
-  return auth.autenticado() ? inject(Router).createUrlTree(['/peliculas']) : true;
+  return auth.autenticado() ? inject(Router).createUrlTree(['/turnos']) : true;
 };
 
 /** Solo el administrador entra a Usuarios (el backend igual responde 403 a los demás). */

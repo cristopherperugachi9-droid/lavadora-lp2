@@ -25,6 +25,7 @@ import { AuthService } from '../core/auth.service';
           @if (esAdmin()) {
             <a routerLink="/usuarios" routerLinkActive="activo">Usuarios</a>
           }
+          <a routerLink="/turnos">Lavadora</a>
         </nav>
 
         <div class="usuario">

@@ -14,15 +14,15 @@ import { cedula, claveSegura, clavesIguales, provinciaDeCedula } from '../core/v
   selector: 'app-registro',
   imports: [ReactiveFormsModule, ErrorCampoComponent, RouterLink],
   template: `
-    <div class="pantalla">
+    <div class="pantalla tema-lavadora">
       <div class="brillo b1"></div><div class="brillo b2"></div>
       <section class="panel">
         <form [formGroup]="form" (ngSubmit)="registrar()" novalidate class="tarjeta">
           <span class="logo">
-            <svg viewBox="0 0 24 24"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3.6 8.9l.8-3.3 15.3-3.4.8 3.3z" /></svg>
+            <svg viewBox="0 0 32 32"><path d="M8 3v3M16 2v4M24 3v3M5 17l2.6-6.2A3 3 0 0 1 10.4 9h11.2a3 3 0 0 1 2.8 1.8L27 17M5 17h22a2 2 0 0 1 2 2v6H3v-6a2 2 0 0 1 2-2zM6 25v3M26 25v3M8 21h3M21 21h3" /></svg>
           </span>
           <h1>Crear cuenta</h1>
-          <p class="secundario">Regístrate como taquillero. La cédula se valida con su dígito verificador.</p>
+          <p class="secundario">Regístrate como operador. La cédula se valida con su dígito verificador.</p>
 
           @if (error()) { <div class="aviso aviso-error" role="alert">{{ error() }}</div> }
 
@@ -148,7 +148,7 @@ export class RegistroComponent {
       // Cuenta creada: se inicia sesión de una vez con los mismos datos.
       switchMap(u => this.auth.iniciarSesion(u.username, v.password)),
     ).subscribe({
-      next: () => this.router.navigate(['/peliculas']),
+      next: () => this.router.navigate(['/turnos']),
       error: (e: HttpErrorResponse) => {
         this.enviando.set(false);
         this.error.set(aplicarErroresServidor(this.form, e));

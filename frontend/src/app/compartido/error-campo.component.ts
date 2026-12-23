@@ -19,7 +19,7 @@ export class ErrorCampoComponent {
     const e = this.control()?.errors;
     if (!e) return '';
     if (e['servidor']) return e['servidor'];
-    if (e['required']) return `${this.nombre()} es obligatorio.`;
+    if (e['required']) return `${this.nombre()} es ${this.nombre().startsWith('La ') ? 'obligatoria' : 'obligatorio'}.`;
     if (e['minlength']) return `${this.nombre()} necesita al menos ${e['minlength'].requiredLength} caracteres.`;
     if (e['maxlength']) return `${this.nombre()} admite como máximo ${e['maxlength'].requiredLength} caracteres.`;
     if (e['min']) return `El valor mínimo es ${e['min'].min}.`;
