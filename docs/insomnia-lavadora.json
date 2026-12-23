@@ -1,0 +1,582 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "lavadora-lp2",
+  "resources": [
+    {
+      "_id": "wrk_lavadora",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Lavadora de Autos LP2",
+      "description": "REST /api/v1/turnos con JWT y SOAP /ws/turnos",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_lav_base",
+      "_type": "environment",
+      "parentId": "wrk_lavadora",
+      "name": "Base Environment",
+      "data": {}
+    },
+    {
+      "_id": "env_lav_local",
+      "_type": "environment",
+      "parentId": "env_lav_base",
+      "name": "Local",
+      "data": {
+        "base_url": "http://localhost:8095",
+        "admin": "admin",
+        "admin_clave": "la-de-ADMIN_CLAVE",
+        "operador": "operador",
+        "operador_clave": "Operador2026"
+      }
+    },
+    {
+      "_id": "f1",
+      "_type": "request_group",
+      "parentId": "wrk_lavadora",
+      "name": "1. Autenticación",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_login_admin",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Login administrador → 200",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/auth/login",
+      "description": "Pon tu ADMIN_CLAVE en el entorno Local.",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"{{ _.admin }}\",\n  \"password\": \"{{ _.admin_clave }}\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_registro",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Crear operador (solo la primera vez) → 201, luego 409",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/auth/registro",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cedula\": \"1719998880\",\n  \"nombre\": \"Operador de Prueba\",\n  \"username\": \"{{ _.operador }}\",\n  \"password\": \"{{ _.operador_clave }}\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5
+    },
+    {
+      "_id": "req_login_operador",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Login operador → 200",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/auth/login",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"{{ _.operador }}\",\n  \"password\": \"{{ _.operador_clave }}\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6
+    },
+    {
+      "_id": "f2",
+      "_type": "request_group",
+      "parentId": "wrk_lavadora",
+      "name": "2. Turnos: casos correctos (en orden)",
+      "metaSortKey": 7
+    },
+    {
+      "_id": "req_bahias",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Listar bahías → 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/bahias",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 8
+    },
+    {
+      "_id": "req_listar",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Listar turnos → 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/turnos",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 9
+    },
+    {
+      "_id": "req_crear",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Crear turno → 201 + Location",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/turnos",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"LVD-0900\",\n  \"placa\": \"PQR-4567\",\n  \"clienteNombre\": \"Elena Torres\",\n  \"fechaIngreso\": \"2026-12-23T11:00:00\",\n  \"minutos\": 40,\n  \"estado\": \"EN_PROCESO\",\n  \"bahiaId\": 4\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 10
+    },
+    {
+      "_id": "req_id",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Buscar por id → 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_crear', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 11
+    },
+    {
+      "_id": "req_editar",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Editar turno → 200",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_crear', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"LVD-0900\",\n  \"placa\": \"PQR-4567\",\n  \"clienteNombre\": \"Elena Torres\",\n  \"fechaIngreso\": \"2026-12-23T11:00:00\",\n  \"minutos\": 55,\n  \"estado\": \"EN_PROCESO\",\n  \"bahiaId\": 4\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 12
+    },
+    {
+      "_id": "f3",
+      "_type": "request_group",
+      "parentId": "wrk_lavadora",
+      "name": "3. Casos inválidos",
+      "metaSortKey": 13
+    },
+    {
+      "_id": "req_400",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Todos los campos mal → 400 por campo",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/turnos",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"X1\",\n  \"placa\": \"abc\",\n  \"clienteNombre\": \"\",\n  \"fechaIngreso\": null,\n  \"minutos\": 5,\n  \"estado\": \"ANULADO\",\n  \"bahiaId\": null\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 14
+    },
+    {
+      "_id": "req_placa",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Placa incorrecta → 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/turnos",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"LVD-0901\",\n  \"placa\": \"PQ-45\",\n  \"clienteNombre\": \"Elena Torres\",\n  \"fechaIngreso\": \"2026-12-23T11:00:00\",\n  \"minutos\": 40,\n  \"estado\": \"EN_PROCESO\",\n  \"bahiaId\": 4\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 15
+    },
+    {
+      "_id": "req_min",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Minutos fuera de rango → 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/turnos",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"LVD-0901\",\n  \"placa\": \"PQR-4567\",\n  \"clienteNombre\": \"Elena Torres\",\n  \"fechaIngreso\": \"2026-12-23T11:00:00\",\n  \"minutos\": 241,\n  \"estado\": \"EN_PROCESO\",\n  \"bahiaId\": 4\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 16
+    },
+    {
+      "_id": "req_bahia400",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Bahía inexistente → 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/turnos",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"LVD-0901\",\n  \"placa\": \"PQR-4567\",\n  \"clienteNombre\": \"Elena Torres\",\n  \"fechaIngreso\": \"2026-12-23T11:00:00\",\n  \"minutos\": 40,\n  \"estado\": \"EN_PROCESO\",\n  \"bahiaId\": 999\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 17
+    },
+    {
+      "_id": "req_404",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Id inexistente → 404",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/turnos/99999",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 18
+    },
+    {
+      "_id": "req_dup",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Código duplicado → 409",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/turnos",
+      "description": "",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"LVD-0001\",\n  \"placa\": \"PQR-4567\",\n  \"clienteNombre\": \"Elena Torres\",\n  \"fechaIngreso\": \"2026-12-23T11:00:00\",\n  \"minutos\": 40,\n  \"estado\": \"TERMINADO\",\n  \"bahiaId\": 4\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 19
+    },
+    {
+      "_id": "req_ocupada",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Bahía ocupada → 409 (regla de negocio)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/turnos",
+      "description": "La bahía 4 la ocupó el turno LVD-0900 de «Crear turno».",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"LVD-0901\",\n  \"placa\": \"PQR-4567\",\n  \"clienteNombre\": \"Elena Torres\",\n  \"fechaIngreso\": \"2026-12-23T11:00:00\",\n  \"minutos\": 40,\n  \"estado\": \"EN_PROCESO\",\n  \"bahiaId\": 4\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 20
+    },
+    {
+      "_id": "f4",
+      "_type": "request_group",
+      "parentId": "wrk_lavadora",
+      "name": "4. Seguridad",
+      "metaSortKey": 21
+    },
+    {
+      "_id": "req_401",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "Listar sin token → 401",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/turnos",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 22
+    },
+    {
+      "_id": "req_401b",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "Bahías sin token → 401",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/bahias",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 23
+    },
+    {
+      "_id": "req_401c",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "Eliminar sin token → 401",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/v1/turnos/1",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 24
+    },
+    {
+      "_id": "req_403",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "Eliminar como operador → 403",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_crear', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 25
+    },
+    {
+      "_id": "f5",
+      "_type": "request_group",
+      "parentId": "wrk_lavadora",
+      "name": "5. SOAP consultarTurnoPorCodigo",
+      "metaSortKey": 26
+    },
+    {
+      "_id": "req_wsdl",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "WSDL → 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/ws/turnos?wsdl",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 27
+    },
+    {
+      "_id": "req_soap",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Código existente → 200 con datos reales",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/turnos",
+      "description": "Consulta el turno recién creado por REST.",
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:lav=\"http://cine.uio.edu/lavadora\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <lav:consultarTurnoPorCodigoRequest>\n      <lav:codigo>LVD-0900</lav:codigo>\n    </lav:consultarTurnoPorCodigoRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 28
+    },
+    {
+      "_id": "req_soap_no",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Código inexistente → 500 con SOAP Fault",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/turnos",
+      "description": "SOAP 1.1 exige HTTP 500 para un Fault.",
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:lav=\"http://cine.uio.edu/lavadora\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <lav:consultarTurnoPorCodigoRequest>\n      <lav:codigo>LVD-9999</lav:codigo>\n    </lav:consultarTurnoPorCodigoRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 29
+    },
+    {
+      "_id": "req_soap_401",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Sin token → 401",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/turnos",
+      "description": "",
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:lav=\"http://cine.uio.edu/lavadora\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <lav:consultarTurnoPorCodigoRequest>\n      <lav:codigo>LVD-0001</lav:codigo>\n    </lav:consultarTurnoPorCodigoRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 30
+    },
+    {
+      "_id": "f6",
+      "_type": "request_group",
+      "parentId": "wrk_lavadora",
+      "name": "6. Eliminar (administrador, al final)",
+      "metaSortKey": 31
+    },
+    {
+      "_id": "req_eliminar",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Eliminar como administrador → 204",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_crear', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 32
+    },
+    {
+      "_id": "req_eliminar2",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Eliminar otra vez → 404",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/v1/turnos/{% response 'body', 'req_crear', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "description": "",
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": 33
+    }
+  ]
+}

@@ -1,86 +1,67 @@
-# Uso de inteligencia artificial
+# Declaración de uso de inteligencia artificial
 
-Este documento declara con transparencia cómo se usó IA en el proyecto. Las secciones marcadas con
-**✍️ Completa el estudiante** solo las puede escribir quien hizo el trabajo; no se deben llenar con texto
-inventado.
+Módulo: Lavadora de Autos, turnos de lavado (Tema 4). Las partes marcadas con **✍️ Completa el estudiante** solo las
+puede escribir quien rinde el examen. La declaración del proyecto base está en [docs/IA-cine.md](docs/IA-cine.md).
 
 ## 1. Herramientas y versión
 
-| Herramienta | Versión / modelo | Uso |
-|---|---|---|
-| Claude Code (aplicación de escritorio, pestaña Code) | modelo Claude Opus 5.5 (`claude-opus-5-5`) | Generación de código, pruebas en el navegador integrado, documentación |
+| Herramienta | Versión |
+|---|---|
+| Claude Code (aplicación de escritorio) | modelo Claude Opus 5.6 (`claude-opus-5-6`) |
+
+**✍️ Completa el estudiante.** Si usaste otra herramienta (por ejemplo, para redactar el prompt), agrégala aquí.
 
 ## 2. Para qué se usó
 
-- **Cambio de tema**: el proyecto se generó a partir del sistema de biblioteca (`biblioteca-lp2`), con la misma
-  estructura (capas, carpetas, validación en tres barreras, JWT, SOAP, carga CSV y simulador), adaptado a un cine:
-  libros → películas, autores → directores, lectores → clientes, préstamos → reservas de boletos,
-  devolución con multa → cancelación con recargo, Red Nacional de Bibliotecas → Distribuidora Nacional de Cine.
-- **Base de datos**: `bd.sql` con las tablas del cine, sus `CHECK`, `UNIQUE`, FK y datos de ejemplo; creación de
-  la base `cine` en PostgreSQL y del archivo `.env` local cuando el login fallaba por falta de conexión.
-- **Backend, front Angular y simulador**: mismas capas y pantallas que el proyecto base, con reglas propias del cine
-  (código de película EAN-13, géneros de cine, año desde 1888, recargo por cancelación tardía, plazo de 30 días).
-- **Front con temática de cine**: colores, cartelera con afiches y textos del cine, sin cambiar el backend.
-- **Mejoras de seguridad**: contraseñas con BCrypt (salt propio por contraseña y migración de hashes PBKDF2 al
-  iniciar sesión), `POST /auth/logout` con revocación del token y cierre automático de sesión tras 20 s de
-  inactividad en Angular.
-- **Pruebas**: pruebas unitarias con JUnit (`RecargoTest`, `PasswordHasherTest`, `AuthServiceImplTest`,
-  `JwtServiceTest`), pruebas del login y de la inactividad en el navegador, y CSV con filas correctas e
-  incorrectas en `docs/csv/correctos` y `docs/csv/incorrectos`.
-- **Documentación**: README, colección de Insomnia, sobres SOAP de ejemplo y este archivo.
+Para analizar el proyecto base y los dos PDF oficiales, y para escribir el módulo completo: base de datos, backend,
+SOAP, front, pruebas y documentación. También para ejecutar las pruebas y hacer los commits locales.
 
-## 3. Prompts usados (copiados tal cual)
+## 3. Prompts principales
 
-1. > revisa el proyecto de bibiloteca y su estructura y dame genera otra nueva carpeta de mi proyecto q es de un cine siguiendo la misma estructura de biblioteca hazlo directo y no expliques lo q estas haciendo para ahorro de tokens
+El prompt completo, tal como se envió, está en [docs/PROMPT.md](docs/PROMPT.md). Terminaba con la indicación del proyecto base:
 
-2. > la base de datos no esta creada y me da error en la conexion con la base de datos revisa
+> (toma el proyecta base de cine-Ip2)
 
-3. > no cambies nada del backend solo cambia el fron y adaptalo a la tematica de cine
+**✍️ Completa el estudiante.** Agrega los prompts que uses después de este.
 
-4. > ahora necesito que integres las siguientes mejoras de seguridad en el proyecto personal […] 1. Hash de contraseñas […] 2. Salt de seguridad […] 3. Cierre automático de sesión por inactividad […] 4. Integración y pruebas […] 5. Restricciones
+## 4. Partes asistidas por IA
 
-   (La IA cambió PBKDF2 por BCrypt manteniendo el login de las cuentas antiguas, agregó el logout que revoca
-   el token y el contador de 20 s en el front.)
+Todo el código del módulo lo generó la IA: `bd.sql`, el paquete `edu.uio.cine.lavadora`, `turnos.xsd`, la carpeta
+`frontend/src/app/lavadora`, las pruebas nuevas, las colecciones, y los documentos. También los cambios en
+archivos del proyecto base que lista el [README](README.md#9-estructura-del-módulo).
 
-5. > necesito que me ayudes revisando el proyecto ya que me asoman errores y no tengo acceso al querer iniciar desde el login
+## 5. Qué se modificó del código generado
 
-6. > necesito que tambien me des los archivos csv de datos para poder ingresar que tengas correctos e incorrectos
+La propia IA corrigió su código tras probarlo (ver la sección 7). Eso no cuenta como modificación del estudiante.
 
-## 4. Qué generó la IA y qué modificó el estudiante
-
-**Generado por la IA** (y revisado en pruebas):
-
-- Todo el código inicial de backend, front y simulador, a partir de `biblioteca-lp2`; `bd.sql`; README; colección de Insomnia.
-- Ejemplo concreto: la IA generó `JdbcReservaRepository.registrar`, que abre la transacción con
-  `setAutoCommit(false)`, descuenta los boletos con `UPDATE … WHERE boletos_disponibles >= ?` y hace
-  `rollback()` si una película no tiene boletos suficientes.
-
-**✍️ Completa el estudiante.** Describe al menos un cambio que hiciste tú sobre el código generado: qué
-archivo, qué estaba antes, qué pusiste y por qué.
+**✍️ Completa el estudiante.** Describe al menos un cambio hecho por ti:
 
 > *Archivo:* … *Antes:* … *Después:* … *Motivo:* …
 
-## 5. Errores de la IA detectados y cómo se corrigieron
+## 6. Cómo se verificó
 
-| Error de la IA | Cómo se detectó | Corrección |
+La IA ejecutó las pruebas de [docs/PRUEBAS.md](docs/PRUEBAS.md): `psql`, 86 pruebas unitarias, peticiones REST y SOAP
+con casos inválidos, concurrencia y recorrido en el navegador. No usó las aplicaciones Insomnia ni SoapUI.
+
+**✍️ Completa el estudiante.** Qué probaste tú en Insomnia, SoapUI, psql o el navegador, y qué resultado viste:
+
+> …
+
+## 7. Errores o limitaciones detectados y su corrección
+
+| Error | Cómo se detectó | Corrección |
 |---|---|---|
-| Al renombrar el CSV de reservas, el código de la reserva y el de la película quedaron con el mismo nombre (`codigo`) en `FilaReserva`. | Error de compilación (`record component codigo is already defined`). | La columna de la película pasó a `codigoPelicula` / `codigo_pelicula`. |
-| Al cambiar «libro» por «película», la tilde pasó a nombres de clases y variables de Java y TypeScript. | Error de compilación. | Los identificadores quedaron sin tilde (`pelicula`) y la tilde solo en los textos. |
-| El reemplazo automático de textos convirtió frases como «del libro» en palabras mal escritas («dla»). | Revisión de los textos del front. | Se corrigieron a mano. |
-| En la cartelera el año de estreno aparecía dos veces y el filtro de reservas decía «Activos»/«Activo». | Revisión en el navegador. | Se quitó el año repetido y se cambió a «Activas»/«Activa». |
-| Al probar el front en el puerto 4210 el login respondía 403, porque el backend solo acepta los orígenes 4200 y 4300 (CORS). | Prueba en el navegador. | Se usó un proxy solo para la prueba; el backend no cambió. |
-| Dejó un backend de prueba corriendo en el puerto 8080; al arrancar desde IntelliJ salía «Port 8080 was already in use» y el login decía que no había conexión. | Captura de pantalla del estudiante. | Se detuvo ese proceso. |
-| Tras agregar BCrypt, IntelliJ marcaba `package org.springframework.security.crypto.bcrypt does not exist` porque no había recargado el `pom.xml`; el import se cambió por error a `bcryptd` y dejó de compilar también con Maven. | Captura de IntelliJ y `mvn spring-boot:run`. | Se restauró el import correcto y se recargó Maven (*Reload All Maven Projects*). |
-| Las cédulas que generó para las pruebas de registro tenían el dígito verificador equivocado. | El registro respondió 400 «dígito verificador incorrecto». | Se recalcularon con el algoritmo módulo 10. |
+| `minutos: 45.7` se guardaba como 45 sin avisar. | Prueba REST con un decimal: respondió 201. | `accept-float-as-int=false` en `application.properties`: ahora es 400. |
+| Con la URL codificada (`/%61pi/v1/turnos`) se listaban los turnos sin token. El fallo venía del `JwtFiltro` del proyecto base. | Prueba de seguridad: respondió 200 en lugar de 401. | El filtro compara la ruta ya decodificada. Prueba: `JwtFiltroTest`. |
+| Al editar un turno, su propia bahía aparecía como «ocupada» en el select. | Revisión en el navegador. | `ocupadas` excluye el turno que se edita. |
+| Los botones de la tabla quedaban cortados con 1024 px de ancho. | Captura de pantalla. | Menos espacio entre columnas en `tema.css`. |
 
-## 6. Partes hechas sin IA
+**✍️ Completa el estudiante.** Si encuentras otro error, agrégalo.
 
-* **Definición del dominio y reglas de negocio:** Elección del tema de gestión de cine para adaptar el proyecto de biblioteca, definición de las entidades principales (`directores`, `peliculas`, `clientes`, `reservas`, `usuarios`), las reglas de disponibilidad de boletos y de recargo por cancelación tardía, y la lógica de integración externa con el simulador de la Distribuidora Nacional de Cine.
+## 8. Qué se decidió y escribió sin IA
 
-* **Decisiones sobre el alcance de los cambios:** Mantener el backend sin cambios al adaptar el front a la temática de cine y definir los requisitos de seguridad (hash BCrypt con salt, cierre de sesión tras 20 segundos de inactividad, sin cambiar el diseño visual ni eliminar funcionalidades).
+Decisiones del estudiante que constan en la conversación: usar `cine-lp2` como proyecto base y pedir el alcance descrito en el prompt.
 
-* **Configuración del entorno local y despliegue:** Configuración del proyecto en IntelliJ IDEA, recarga de las dependencias de Maven, configuración de las variables de entorno locales (`.env`) y levantamiento independiente de los tres servicios (backend en Spring Boot, frontend en Angular y servidor Node.js del simulador SOAP).
+**✍️ Completa el estudiante.** Qué más decidiste o escribiste tú sin IA. Si no escribiste código, decláralo así:
 
-* **Pruebas manuales y control de versiones:** Pruebas del inicio de sesión y de las pantallas en el navegador, detección y reporte de los errores de conexión y de compilación con capturas de pantalla, y creación del repositorio en GitHub con el primer commit.
-
-* **Ajustes visuales y documentación final:** Revisión de los estilos del frontend con la temática de cine, verificación del modelo entidad-relación (`docs/modelo-er.svg`) frente al esquema SQL y revisión de la conclusión final del `README.md`.
+> …

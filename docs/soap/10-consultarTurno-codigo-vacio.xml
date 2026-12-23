@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:lav="http://cine.uio.edu/lavadora">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <lav:consultarTurnoPorCodigoRequest>
+      <lav:codigo></lav:codigo>
+    </lav:consultarTurnoPorCodigoRequest>
+  </soapenv:Body>
+</soapenv:Envelope>
