@@ -1,20 +1,22 @@
 # Declaración de uso de inteligencia artificial
 
-Módulo: Lavadora de Autos, turnos de lavado (Tema 4). Las partes marcadas con **✍️ Completa el estudiante** solo las
-puede escribir quien rinde el examen. La declaración del proyecto base está en [docs/IA-cine.md](docs/IA-cine.md).
+Módulo: Lavadora de Autos, turnos de lavado (Tema 4). Las partes en primera persona son respuestas del estudiante,
+ordenadas y redactadas con ayuda de la IA. La declaración del proyecto base está en [docs/IA-cine.md](docs/IA-cine.md).
 
 ## 1. Herramientas y versión
 
 | Herramienta | Versión |
 |---|---|
 | Claude Code (aplicación de escritorio) | modelo Claude Opus 5.6 (`claude-opus-5-6`) |
-
-**✍️ Completa el estudiante.** Si usaste otra herramienta (por ejemplo, para redactar el prompt), agrégala aquí.
+| ChatGPT | plan gratuito; no registré la versión del modelo |
 
 ## 2. Para qué se usó
 
-Para analizar el proyecto base y los dos PDF oficiales, y para escribir el módulo completo: base de datos, backend,
-SOAP, front, pruebas y documentación. También para ejecutar las pruebas y hacer los commits locales.
+**Claude Code:** para analizar el proyecto base y los dos PDF oficiales, y para escribir el módulo completo: base de datos, backend,
+SOAP, front, pruebas y documentación. También para ejecutar las pruebas, hacer los commits, subirlos a GitHub y
+explicarme el código para la defensa.
+
+**ChatGPT:** para crear el prompt base con el que se generó el proyecto `lavadora-lp2`.
 
 ## 3. Prompts principales
 
@@ -22,7 +24,23 @@ El prompt completo, tal como se envió, está en [docs/PROMPT.md](docs/PROMPT.md
 
 > (toma el proyecta base de cine-Ip2)
 
-**✍️ Completa el estudiante.** Agrega los prompts que uses después de este.
+Después escribí estos, copiados tal como los envié:
+
+> ayudame a levantar el proyecto en intelligent y las pruevas de insomia
+
+> si el las rubricas que te pedi no esta esa parte no le hagas nada
+
+> donde esta lo de cambiar el tiempo de cesion ?
+
+> como verifico eso de los tokens en insomia
+
+> puedes revisar insomia porque cambie algo y me daba otros errores
+
+> como vea que las contraceñas esten encriptadas en base de datos
+
+> Cambiar el mensaje del 409. comoo hago esooo
+
+> ayudame a subir este nuevo proyeta al git hub
 
 ## 4. Partes asistidas por IA
 
@@ -34,9 +52,22 @@ archivos del proyecto base que lista el [README](README.md#9-estructura-del-mód
 
 La propia IA corrigió su código tras probarlo (ver la sección 7). Eso no cuenta como modificación del estudiante.
 
-**✍️ Completa el estudiante.** Describe al menos un cambio hecho por ti:
+**Cambio 1.** Lo hice yo, después de preguntarle a la IA dónde estaba:
 
-> *Archivo:* … *Antes:* … *Después:* … *Motivo:* …
+- **Archivo:** `frontend/src/app/core/inactividad.service.ts`
+- **Antes:** `INACTIVIDAD_MS = 20_000` (20 segundos)
+- **Después:** `INACTIVIDAD_MS = 60_000` (1 minuto)
+- **Motivo:** la sesión se cerraba muy rápido.
+
+La IA ajustó después el mensaje del login y el README, que todavía decían 20 segundos.
+
+**Cambio 2.** Cambié el mensaje del 409 con un texto dado por la IA, para ver si el cambio se realizaba correctamente:
+
+- **Archivo:** `src/main/java/edu/uio/cine/lavadora/service/TurnoServiceImpl.java`
+- **Antes:** «No se puede asignar este turno porque la bahía seleccionada ya tiene un vehículo en proceso de lavado.»
+- **Después:** «Esta bahía está ocupada. Elige otra o espera a que termine el lavado.»
+- **Qué pasó:** al pegarlo, primero quedaron mal las comillas y luego borré una llave `}`. El backend no compilaba y el
+  login daba error 500. La IA encontró la causa y puso la llave.
 
 ## 6. Cómo se verificó
 
@@ -45,9 +76,12 @@ con casos inválidos, concurrencia y recorrido en el navegador. En Insomnia envi
 (faltaron las que usan la clave de administrador y crear operador). Ahí apareció un error suyo: los identificadores cortos
 de la colección rompían el paso del token al importar; lo corrigió. No usó SoapUI.
 
-**✍️ Completa el estudiante.** Qué probaste tú en Insomnia, SoapUI, psql o el navegador, y qué resultado viste:
+Lo que probé yo:
 
-> …
+- **En la página:** inicié sesión, creé un turno y creé usuarios.
+- **En Insomnia:** envié peticiones de la colección. «Login administrador» me dio 401 porque no había puesto la clave
+  real, y «Crear operador» me dio 409 porque la cédula ya estaba registrada.
+- **En pgAdmin:** revisé las tablas y vi que las contraseñas están encriptadas.
 
 ## 7. Errores o limitaciones detectados y su corrección
 
@@ -58,12 +92,11 @@ de la colección rompían el paso del token al importar; lo corrigió. No usó S
 | Al editar un turno, su propia bahía aparecía como «ocupada» en el select. | Revisión en el navegador. | `ocupadas` excluye el turno que se edita. |
 | Los botones de la tabla quedaban cortados con 1024 px de ancho. | Captura de pantalla. | Menos espacio entre columnas en `tema.css`. |
 
-**✍️ Completa el estudiante.** Si encuentras otro error, agrégalo.
+Estos errores los encontró la IA. En mis pruebas no encontré otras fallas.
 
 ## 8. Qué se decidió y escribió sin IA
 
-Decisiones del estudiante que constan en la conversación: usar `cine-lp2` como proyecto base y pedir el alcance descrito en el prompt.
+No escribí código sin IA: todo el código lo generó la IA, y los cambios que hice yo fueron con su guía.
 
-**✍️ Completa el estudiante.** Qué más decidiste o escribiste tú sin IA. Si no escribiste código, decláralo así:
-
-> …
+Mis decisiones fueron usar `cine-lp2` como proyecto base, no agregar nada que la rúbrica no pida (por ejemplo, carga de
+archivos CSV) y subir el tiempo de sesión a 1 minuto.

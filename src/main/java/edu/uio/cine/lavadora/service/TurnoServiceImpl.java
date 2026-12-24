@@ -91,8 +91,7 @@ public class TurnoServiceImpl implements TurnoService {
         EstadoTurno estado = EstadoTurno.valueOf(datos.estado());
         // Regla de negocio: una bahía no puede tener dos turnos EN_PROCESO al mismo tiempo.
         if (estado == EstadoTurno.EN_PROCESO && turnos.existeEnProceso(bahia.id(), id)) {
-            throw new ConflictoException("bahiaId", "No se puede asignar este turno porque la bahía seleccionada "
-                    + "ya tiene un vehículo en proceso de lavado.");
+            throw new ConflictoException("bahiaId", "Esta bahía está ocupada. Elige otra o espera a que termine el lavado.");
         }
         return new Turno(id, datos.codigo(), datos.placa(), datos.clienteNombre(), datos.fechaIngreso(),
                 datos.minutos(), estado, bahia);
