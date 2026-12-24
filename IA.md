@@ -44,15 +44,17 @@ Después escribí estos, copiados tal como los envié:
 
 ## 4. Partes asistidas por IA
 
-Todo el código del módulo lo generó la IA: `bd.sql`, el paquete `edu.uio.cine.lavadora`, `turnos.xsd`, la carpeta
+Yo definí qué construir: elegí el proyecto base, entregué los dos PDF del examen y di los requisitos en el prompt.
+A partir de eso, la IA generó el código del módulo: `bd.sql`, el paquete `edu.uio.cine.lavadora`, `turnos.xsd`, la carpeta
 `frontend/src/app/lavadora`, las pruebas nuevas, las colecciones, y los documentos. También los cambios en
 archivos del proyecto base que lista el [README](README.md#9-estructura-del-módulo).
 
 ## 5. Qué se modificó del código generado
 
-La propia IA corrigió su código tras probarlo (ver la sección 7). Eso no cuenta como modificación del estudiante.
+Hice dos cambios en el código, con la guía de la IA. Las correcciones que hizo la propia IA están en la sección 7.
 
-**Cambio 1.** Lo hice yo, después de preguntarle a la IA dónde estaba:
+**Cambio 1: tiempo de sesión.** Al usar la página noté que la sesión se cerraba muy rápido. Pregunté dónde se
+configuraba y lo cambié yo:
 
 - **Archivo:** `frontend/src/app/core/inactividad.service.ts`
 - **Antes:** `INACTIVIDAD_MS = 20_000` (20 segundos)
@@ -61,7 +63,8 @@ La propia IA corrigió su código tras probarlo (ver la sección 7). Eso no cuen
 
 La IA ajustó después el mensaje del login y el README, que todavía decían 20 segundos.
 
-**Cambio 2.** Cambié el mensaje del 409 con un texto dado por la IA, para ver si el cambio se realizaba correctamente:
+**Cambio 2: mensaje del 409.** Cambié yo el mensaje de bahía ocupada, con un texto sugerido por la IA, para ver
+si el cambio se realizaba correctamente:
 
 - **Archivo:** `src/main/java/edu/uio/cine/lavadora/service/TurnoServiceImpl.java`
 - **Antes:** «No se puede asignar este turno porque la bahía seleccionada ya tiene un vehículo en proceso de lavado.»
@@ -92,11 +95,22 @@ Lo que probé yo:
 | Al editar un turno, su propia bahía aparecía como «ocupada» en el select. | Revisión en el navegador. | `ocupadas` excluye el turno que se edita. |
 | Los botones de la tabla quedaban cortados con 1024 px de ancho. | Captura de pantalla. | Menos espacio entre columnas en `tema.css`. |
 
-Estos errores los encontró la IA. En mis pruebas no encontré otras fallas.
+Los errores de la tabla los encontró la IA al probar su código. Yo detecté estos al usar el sistema:
+
+- **Error 500 en el login**, después de mi cambio del mensaje. Lo reporté y la causa era una llave `}` borrada.
+- **Errores en Insomnia** (401 y 409). Pedí revisarlos: faltaba la clave real y la cédula estaba repetida.
 
 ## 8. Qué se decidió y escribió sin IA
 
-No escribí código sin IA: todo el código lo generó la IA, y los cambios que hice yo fueron con su guía.
+Estas decisiones fueron mías:
 
-Mis decisiones fueron usar `cine-lp2` como proyecto base, no agregar nada que la rúbrica no pida (por ejemplo, carga de
-archivos CSV) y subir el tiempo de sesión a 1 minuto.
+- Usar mi proyecto `cine-lp2` como base.
+- No agregar nada que la rúbrica no pida, por ejemplo la carga de archivos CSV.
+- Subir el tiempo de sesión a 1 minuto.
+- Ejecutar el backend y el front desde IntelliJ, para mostrarlos.
+- Publicar el proyecto en un repositorio propio, separado del de cine. El repositorio lo creé yo.
+
+También probé el sistema por mi cuenta (sección 6) y pedí que me explicara los tokens, las tablas y la validación por
+capas, para poder defender el proyecto.
+
+No escribí código sin IA: el del módulo lo generó la IA y mis dos cambios los hice con su guía.

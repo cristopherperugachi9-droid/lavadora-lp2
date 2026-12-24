@@ -95,8 +95,8 @@ Sin token, todas responden 401. Los errores usan el `ApiError` del proyecto base
 
 ```json
 { "estado": 409, "error": "Conflict",
-  "mensaje": "No se puede asignar este turno porque la bahía seleccionada ya tiene un vehículo en proceso de lavado.",
-  "ruta": "/api/v1/turnos", "errores": { "bahiaId": "No se puede asignar…" } }
+  "mensaje": "Esta bahía está ocupada. Elige otra o espera a que termine el lavado.",
+  "ruta": "/api/v1/turnos", "errores": { "bahiaId": "Esta bahía está ocupada…" } }
 ```
 
 ## 7. Servicio SOAP
@@ -157,20 +157,4 @@ rechazo de decimales en campos enteros, y el aspecto de las pantallas de ingreso
 git log --oneline
 ```
 
-El commit `base-supletorio` marca el punto de partida. Cuando termines tus cambios y completes `IA.md`:
-
-```powershell
-git add -A
-```
-
-```powershell
-git commit -m "Completa la declaración de IA"
-```
-
-```powershell
-git tag examen-supletorio
-```
-
-```powershell
-git push origin main --tags
-```
+El commit `base-supletorio` marca el punto de partida y la etiqueta `examen-supletorio`, la versión entregada.

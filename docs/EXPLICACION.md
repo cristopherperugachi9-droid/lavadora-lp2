@@ -33,7 +33,7 @@ Está en `TurnoServiceImpl.validarReglas`, que usan tanto `crear` como `actualiz
 
 ```java
 if (estado == EstadoTurno.EN_PROCESO && turnos.existeEnProceso(bahia.id(), id)) {
-    throw new ConflictoException("bahiaId", "No se puede asignar este turno porque …");
+    throw new ConflictoException("bahiaId", "Esta bahía está ocupada. Elige otra …");
 }
 ```
 
